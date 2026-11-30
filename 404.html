@@ -4,13 +4,47 @@
 <meta charset="utf-8">
 <script>
 // Illini Scheduler moved to illini-scheduler.github.io on 2026-11-29. This sends its old links (/illini-scheduler/...)
-// to the same page there; other paths get this 404 page as before. The full version, which also carries what students
-// saved here, is tools/old-address.js in github.com/illini-scheduler/illini-scheduler and waits on branch illini-old-data.
+// there, with what students saved here until 2027-06-01. Copied from tools/old-address.js in
+// github.com/illini-scheduler/illini-scheduler: change it there first. Other paths get this 404 page as before.
 (function () {
   var BASE = "/illini-scheduler";
   var path = location.pathname;
   if (path !== BASE && path.indexOf(BASE + "/") !== 0) return;
-  location.replace("https://illini-scheduler.github.io" + (path === BASE ? BASE + "/" : path) + location.search + location.hash);
+  var to = "https://illini-scheduler.github.io" + (path === BASE ? BASE + "/" : path) + location.search;
+  var hash = location.hash;
+  // Every key on the privacy page but seat alerts, whose push subscription can't move (web/lib/oldsite.ts)
+  var KEYS = [
+    "illini-scheduler:cart:v1",
+    "illini-scheduler:prefs:v1",
+    "illini-scheduler:plans:v1",
+    "illini-scheduler:about-you:v1",
+    "illini-scheduler:home:v1",
+    "illini-score-weights",
+    "illini-scheduler:mycourses:v1",
+    "illini-scheduler:watch:v1",
+  ];
+  var saved = {};
+  var n = 0;
+  if (Date.now() < Date.UTC(2027, 5, 1)) {
+    try {
+      for (var i = 0; i < KEYS.length; i++) {
+        var v = localStorage.getItem(KEYS[i]);
+        if (v) {
+          saved[KEYS[i]] = v;
+          n++;
+        }
+      }
+    } catch (e) {
+      n = 0; // storage blocked: just redirect
+    }
+  }
+  if (n) {
+    var bytes = new TextEncoder().encode(JSON.stringify({ v: 1, h: hash, k: saved }));
+    var bin = "";
+    for (var j = 0; j < bytes.length; j++) bin += String.fromCharCode(bytes[j]);
+    hash = "#old-site=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  location.replace(to + hash);
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">

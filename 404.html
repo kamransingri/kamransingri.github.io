@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// Illini Scheduler moved to illini-scheduler.github.io on 2026-11-29. This sends its old links (/illini-scheduler/...)
+// to the same page there; other paths get this 404 page as before. The full version, which also carries what students
+// saved here, is tools/old-address.js in github.com/illini-scheduler/illini-scheduler and waits on branch illini-old-data.
+(function () {
+  var BASE = "/illini-scheduler";
+  var path = location.pathname;
+  if (path !== BASE && path.indexOf(BASE + "/") !== 0) return;
+  location.replace("https://illini-scheduler.github.io" + (path === BASE ? BASE + "/" : path) + location.search + location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Kamran Singri</title>
 <meta name="description" content="That page doesn't exist on kamransingri.github.io.">

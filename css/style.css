@@ -306,6 +306,10 @@ details.more li { margin-bottom: 0.35rem; }
 .chart .ref-label.four, .chart .direct.as4 { fill: var(--accent); }
 .chart .direct.as3 { fill: var(--muted); }
 .chart .direct.as3, .chart .direct.as4 { font-size: 11px; }
+/* The 27-ft first idea: same red pen, faded, so 30 ft reads as the answer */
+.chart .faded { opacity: 0.4; }
+.chart .ref.first { stroke: var(--accent); stroke-opacity: 0.4; }
+.chart .ref-label.first { fill: var(--muted); }
 .tip {
   position: absolute; pointer-events: none; transform: translate(-50%, -100%);
   background: var(--text); color: var(--bg); font-family: var(--mono); font-size: 0.75rem; line-height: 1.3;

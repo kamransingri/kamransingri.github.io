@@ -13,7 +13,7 @@ window.SITE = {
     // Short facts shown right under the name, in this order.
     credentials: ["Statistics & CS at UIUC", "Class of 2029", "James Scholar Honors", "GPA 4.0"],
     intro:
-      "I'm a first-year drawn to data science. Right now I'm working out where an NBA four-point line should sit with my Data Science Club team, and building Simmer, a recipe and nutrition web app. Before that, I built games and simulations in Java.",
+      "I'm a first-year drawn to data science. This fall I worked out where an NBA four-point line should go with my Data Science Club team, and I'm building Simmer, a recipe and nutrition web app. Before that, I built games and simulations in Java.",
     // The ask, shown in the hero under the intro.
     seeking: "Looking for data science and software engineering internships.",
     email: "kamransingri@gmail.com",
@@ -25,7 +25,7 @@ window.SITE = {
   },
 
   about: [
-    "I study Statistics & Computer Science at UIUC in the James Scholar Honors Program. A lot of what I've built so far is in Java: games and simulations with a lot of moving objects. Lately I've been pulling toward data, and both of my current projects lean on it: the NBA analysis, and the nutrition matching behind Simmer, which I'm writing in TypeScript. I've also started a project tracking how reliable Champaign's buses actually are.",
+    "I study Statistics & Computer Science at UIUC in the James Scholar Honors Program. A lot of what I've built so far is in Java: games and simulations with a lot of moving objects. Lately I've been pulling toward data, and both of my projects this fall lean on it: the NBA analysis, and the nutrition matching behind Simmer, which I'm writing in TypeScript. I've also started a project tracking how reliable Champaign's buses actually are.",
     "Before college I mentored elementary schoolers through Computer Science Kids, tutored high school students in math, and ran track. I've also packed meals with Kids Against Hunger since 2016. Away from the keyboard, most of my free time goes to sports, music, the gym and cooking."
   ],
 
@@ -67,48 +67,57 @@ window.SITE = {
       slug: "nba-four-point-line",
       title: "NBA Four-Point Line",
       featured: true,
-      status: "In progress",
+      status: "Top 5 · Data Dive",
       summary:
-        "A Data Science Club team of five using multi-season NBA shooting data to find where a four-point line should sit, and how it would change player performance and style of play.",
+        "Where should an NBA four-point line go, and which shooters would it reward? Our Data Science Club team of four answered 30 feet, where a small group of deep-range shooters gets most of the benefit. We placed top 5 at the club's Data Dive, presenting to industry professionals.",
       tags: ["Python", "Data"],
-      stack: ["Python", "pandas"],
-      context: "UIUC Data Science Club · team of 5 · Aug 2026 – present",
+      stack: ["Python", "pandas", "k-means", "Monte Carlo"],
+      context: "UIUC Data Science Club · team of 4 · Aug – Dec 2026",
       links: [
-        { label: "Team repo", href: "https://github.com/UIUC-DSC/team-Starting-Five-Minus-One" }
+        { label: "Team repo", href: "https://github.com/UIUC-DSC/team-Starting-Five-Minus-One" },
+        // Kamran owns the deck; "anyone with the link" is view-only (checked 2026-12-06).
+        { label: "Slides", href: "https://docs.google.com/presentation/d/1PUCPmxxfHdEpIO5A1M9VG80VxAsdOfnfgMloyfuSz9A/edit?usp=sharing" }
       ],
       visual: {
         type: "chart",
-        // 6 of the 7 distances from 27 to 33 ft beat 1.15 as a 4 (31 ft, at 1.14, doesn't). Recheck if the rows change.
-        takeaway: "Counted as 4 past a 27-foot line, shots at 6 of 7 distances would beat an average three.",
+        // From charts.nba.rows: 27-28 ft as a 4 = 1.46 and 1.44; 30-33 ft = 1.24, 1.14, 1.34, 1.24; average three 1.15.
+        takeaway: "Past 27 feet a 4 would be worth about 1.45 points, far above an average three. Past 30 feet it's close to the average, so we put the line at 30.",
         caption:
-          "Expected points per shot is the make rate times what the shot is worth. This is the analysis I built for the team, redrawn from its dataset: each season's 50 players with the most made threes, 2021-22 to 2025-26. Bars are 95% confidence intervals; the 22 ft point is mostly corner threes.",
+          "Expected points per shot is the make rate times what the shot is worth. This is the analysis I built for the team, redrawn from its dataset: each season's 50 players with the most made threes, 2021-22 to 2025-26. Faded points show what a 27-ft line would pay. Bars are 95% confidence intervals.",
         source: "nba"
       },
       page: {
         question:
-          "What could a four-point line look like in the NBA? Our team in UIUC's Data Science Club is exploring that with real shooting data.",
+          "Where should a four-point line go, and which types of shooters would it reward? Steph Curry and Damian Lillard pushing the limits of long-range shooting got our team curious, and the NBA has considered a four-point line before.",
         built: [
-          "I built the team's expected-points analysis: at every distance, the make rate times what the shot is worth, as a 3 and as a 4 past a proposed line at 27 feet. Most deep shots worth 4 would beat an average three, which is the case for a line there. The chart above redraws it.",
-          "I built a k-means model that sorts 250 player-seasons into three shooter types: corner / catch-and-shoot, volume above-the-break, and deep-range creators. A 4-point line would mostly reward the deep-range creators, at about 0.2 extra points per game from 30+ ft makes against under 0.05 for the other two types.",
-          "I helped define what our Monte Carlo simulation would model (a teammate implemented it). The simulation is validated by backtesting on the 2024-25 and 2025-26 seasons.",
-          "The team's dataset covers the top 50 three-point makers in each season from 2021-22 to 2025-26. It gives makes and attempts at every distance, foot by foot from the arc out to 40+ ft, plus distance-bucket summaries for each player.",
-          "Now I'm helping build the presentation of our findings for the club board."
+          "I built the expected-points analysis that picked the line. A 27-ft line would turn 22.5% of all threes into fours, each worth about 1.45 points against 1.15 for an average three, so it would hand out points on shots players already take. Past 30 ft a 4 is close to an average three and only about 3.7% of threes come from there, so we chose 30 ft. The chart above redraws it.",
+          "I built the k-means model that sorts 250 player-seasons into three shooter types, using five standardized features: where a player's threes come from, his accuracy, and his volume. Deep-range creators would gain about 0.22 extra points per game; volume above-the-break and corner shooters about 0.04 and 0.02.",
+          "I combined the k-means types with the team's Monte Carlo simulation to see what happens when players move back. As 0% to 30% of their 28–29 ft shots move past the line, deep-range creators go from +0.22 to +0.29 points per game (up 33%), while the other types stay at or below +0.07. The 90% ranges never overlap, so the gap isn't noise.",
+          "I removed end-of-quarter heaves from every model and graph. They go in only about 10% of the time and made deep shooting look much worse than it is.",
+          "Teammates built the Monte Carlo simulation (10,000 simulated seasons per player-season) and backtested it on 2024-25 and 2025-26; I helped define what it would model.",
+          "We presented at the club's Data Dive to a panel of industry professionals and placed top 5."
         ],
         extras: [
           {
             type: "image",
             src: "assets/img/nba-kmeans.png", w: 1950, h: 750, zoom: true,
-            alt: "Two charts from the k-means model. Left: 250 player-seasons plotted by share of threes from 30+ feet against 3-point percentage, colored by shooter type. Right: extra points per game from 30+ foot makes by type, about 0.2 for deep-range creators and under 0.05 for the other two.",
-            caption: "My k-means output, as committed to the team repo: the three shooter types (left) and who a 4-point line would reward (right). Tap to open it full size."
+            alt: "Two charts from the k-means model. Left: 250 player-seasons plotted by share of threes from 30+ feet against 3-point percentage, colored by shooter type. Right: extra points per game from 30+ foot makes by type, about 0.22 for deep-range creators and under 0.05 for the other two.",
+            caption: "My k-means output from the team repo: the three shooter types (left) and who a 4-point line would reward if nobody changed how they shoot (right). Tap to open it full size."
+          },
+          {
+            type: "image",
+            src: "assets/img/nba-move-back.png", w: 1350, h: 750, zoom: true,
+            alt: "Bar chart of extra points per game by shooter type as 0, 10, 20 and 30 percent of 28 to 29 foot shots move back past the line. Deep-range creators rise from about 0.22 to 0.29; volume above-the-break and corner shooters stay below 0.07.",
+            caption: "My combined k-means and Monte Carlo model: extra points per game by shooter type as players move back, each bar the average of 10,000 simulated seasons. Tap to open it full size."
           }
         ],
         techniques: [
-          ["Expected points per shot", "Make rate times point value at every foot, as a 3 and as a 4, compared with the average three."],
-          ["k-means clustering", "Grouping player-seasons into shooter types, then measuring who a 4-point line would reward."],
-          ["Monte Carlo simulation", "Helped scope what the team's simulation models, and its backtest on the 2024-25 and 2025-26 seasons."]
+          ["Expected points per shot", "Make rate times point value at every foot, as a 3 and as a 4, compared with the average three to place the line."],
+          ["k-means clustering", "Unsupervised shooter types from five standardized features; three clusters chosen by silhouette score and how clearly the groups could be explained."],
+          ["Monte Carlo + k-means", "Each shooter type run through 10,000 simulated seasons under move-back scenarios, reported with 90% ranges."]
         ],
         learned:
-          "On a team of five, splitting the work cleanly matters: agreeing on exactly what the simulation should model let a teammate build it while I worked on expected points and shooter types. The data also taught me to respect sample size: very few shots come from 30+ feet, so the confidence intervals there are wide and any four-point estimate that far out needs care.",
+          "Our first answer was wrong in an instructive way: 27 ft looked reasonable until expected points showed it would give away points on ordinary long threes. I also learned to say how sure we are. The 90% ranges are what let us claim the gap between shooter types is real, and we said plainly where the data is thin: most corner and volume shooters have few deep attempts, so their gains are estimates.",
         note: ""
       }
     },
@@ -338,8 +347,8 @@ window.SITE = {
     {
       role: "Project team member",
       org: "Data Science Club, UIUC",
-      when: "Aug 2026 – present",
-      text: "Team of five working out where an NBA four-point line should sit, using multi-season shot-distance data."
+      when: "Aug – Dec 2026",
+      text: "Team of four that worked out where an NBA four-point line should go. We placed top 5 at the Data Dive, where Illinois' largest data science club presents its projects to industry professionals."
     },
     {
       role: "Volunteer",
@@ -374,7 +383,8 @@ window.SITE = {
     nba: {
       xLabel: "Shot distance (ft)",
       yLabel: "Expected points per shot",
-      fourLine: 27, // the proposed 4-point distance in Kamran's notebook (nba_four_point_datasets.ipynb)
+      firstLine: 27, // the team's first idea, shown faded ("too generous" in the final deck)
+      fourLine: 30, // the line the team chose (Data Dive deck, Dec 2026)
       rows: [
         { ft: 22, made: 2990, att: 7101 },
         { ft: 23, made: 5639, att: 13307 },

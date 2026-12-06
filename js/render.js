@@ -160,10 +160,11 @@
   }
 
   // Expected points per shot by distance: Kamran's analysis in the team repo, recomputed from the
-  // same dataset (S.charts.nba). Each distance's make rate x 3, and x 4 past the proposed line.
+  // same dataset (S.charts.nba). Each distance's make rate x 3, and x 4 past a line. The worth-4
+  // curve starts at the first idea (firstLine, 27 ft) faded, and runs solid past the chosen line (fourLine).
   function chart(S, opts) {
     opts = opts || {};
-    var C = S.charts.nba, rows = C.rows, four = C.fourLine;
+    var C = S.charts.nba, rows = C.rows, four = C.fourLine, first = C.firstLine || four;
     var W = Math.round(opts.w || 640), H = Math.round(Math.max(240, Math.min(opts.tall ? 340 : 300, W * 0.58)));
     var narrow = W < 480;
     var m = { t: 26, r: narrow ? 46 : 54, b: 44, l: 38 };
@@ -177,6 +178,7 @@
     function n(x) { return x.toLocaleString("en-US"); }
     var tot = rows.reduce(function (a, r) { return [a[0] + r.made, a[1] + r.att]; }, [0, 0]);
     var avg3 = 3 * tot[0] / tot[1];
+    var tried = rows.filter(function (r) { return r.ft >= first && r.ft <= four; });
     var deep = rows.filter(function (r) { return r.ft >= four; });
 
     var grid = "", ylab = "";
@@ -190,12 +192,16 @@
     }).join("");
 
     // Reference lines: today's arc (23 ft 9 in), the proposed 4-point line, and the average three
-    var arc = X(23.75), fx = X(four - 0.5), ay = Y(avg3);
+    var arc = X(23.75), fx = X(four - 0.5), tx = X(first - 0.5), ay = Y(avg3);
     var refs =
       '<line class="ref" x1="' + arc.toFixed(1) + '" x2="' + arc.toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>' +
       '<text class="ref-label" x="' + (arc + 5).toFixed(1) + '" y="' + (H - m.b - 7) + '">' + (narrow ? "arc 23′9″" : "current arc, 23′9″") + "</text>" +
+      (first < four
+        ? '<line class="ref first" x1="' + tx.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y1="' + (m.t - 8) + '" y2="' + (H - m.b) + '"/>' +
+          '<text class="ref-label first" x="' + (tx - 5).toFixed(1) + '" y="' + (m.t - 1) + '" text-anchor="end">' + (narrow ? first + "′" : "first idea, " + first + " ft") + "</text>"
+        : "") +
       '<line class="ref four" x1="' + fx.toFixed(1) + '" x2="' + fx.toFixed(1) + '" y1="' + (m.t - 8) + '" y2="' + (H - m.b) + '"/>' +
-      '<text class="ref-label four" x="' + (fx + 5).toFixed(1) + '" y="' + (m.t - 1) + '">' + (narrow ? "4-pt line " + four + "′" : "proposed 4-pt line, " + four + " ft") + "</text>" +
+      '<text class="ref-label four" x="' + (fx + 5).toFixed(1) + '" y="' + (m.t - 1) + '">' + (narrow ? "line " + four + "′" : "chosen 4-pt line, " + four + " ft") + "</text>" +
       '<line class="ref avg" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + ay.toFixed(1) + '" y2="' + ay.toFixed(1) + '"/>' +
       '<text class="ref-label" x="' + (m.l + 4) + '" y="' + (ay + 16).toFixed(1) + '">' + (narrow ? "avg 3: " : "average 3: ") + avg3.toFixed(2) + "</text>";
 
@@ -211,12 +217,12 @@
         dots: list.map(function (r, i) { return '<circle class="dot ' + cls + '" cx="' + p[i][0].toFixed(1) + '" cy="' + p[i][1].toFixed(1) + '" r="4"/>'; }).join("")
       };
     }
-    var s3 = series(rows, 3, "as3"), s4 = series(deep, 4, "as4");
+    var s3 = series(rows, 3, "as3"), s4 = series(deep, 4, "as4"), s4t = first < four ? series(tried, 4, "as4 faded") : null;
 
     // One focusable point per distance (on the worth-3 dot); its label carries both values
     var pts = rows.map(function (r, i) {
       var label = r.ft + " ft: " + (pct(r) * 100).toFixed(1) + "% of " + n(r.att) + " → " + (3 * pct(r)).toFixed(2) + " pts as a 3" +
-        (r.ft >= four ? ", " + (4 * pct(r)).toFixed(2) + " as a 4" : "");
+        (r.ft >= first ? ", " + (4 * pct(r)).toFixed(2) + " as a 4" : "");
       var c = s3.p[i];
       return '<g class="pt" tabindex="' + (i === 0 ? 0 : -1) + '" role="listitem" aria-label="' + label + '" data-tip="' + label + '">' +
         '<circle class="hit" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="14"/>' +
@@ -228,13 +234,13 @@
       '<text class="direct as4" x="' + (e4[0] + 9).toFixed(1) + '" y="' + (e4[1] + 4).toFixed(1) + '">as a 4</text>' +
       '<text class="direct as3" x="' + (e3[0] + 9).toFixed(1) + '" y="' + (e3[1] + 4).toFixed(1) + '">as a 3</text>';
 
-    var first = rows[0], last = rows[rows.length - 1];
+    var lo = rows[0], hi = rows[rows.length - 1];
     var svg =
       '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-labelledby="nba-chart-title">' +
-      '<title id="nba-chart-title">Expected points per shot by distance, ' + first.ft + " to " + last.ft + " feet: as a 3, and as a 4 past a " + four + "-foot line, against an average three worth " + avg3.toFixed(2) + "</title>" +
+      '<title id="nba-chart-title">Expected points per shot by distance, ' + lo.ft + " to " + hi.ft + " feet: as a 3, and as a 4 past a " + first + "-foot or " + four + "-foot line, against an average three worth " + avg3.toFixed(2) + "</title>" +
       grid + ylab + xlab + refs +
       '<text class="axis-label" x="4" y="11">' + esc(C.yLabel) + "</text>" +
-      s3.errs + s4.errs + s3.path + s4.path + s4.dots +
+      (s4t ? s4t.errs + s4t.path : "") + s3.errs + s4.errs + s3.path + s4.path + (s4t ? s4t.dots : "") + s4.dots +
       '<g role="list">' + pts + "</g>" + ends +
       '<text class="axis-label" x="' + ((m.l + W - m.r) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(C.xLabel) + "</text>" +
       "</svg>";
@@ -243,7 +249,7 @@
       '<thead><tr><th scope="col">Distance</th><th scope="col">Made</th><th scope="col">Attempted</th><th scope="col">3-point % (95% CI)</th><th scope="col">Pts as a 3</th><th scope="col">Pts as a 4</th></tr></thead><tbody>' +
       rows.map(function (r) {
         return "<tr><td>" + r.ft + " ft</td><td>" + n(r.made) + "</td><td>" + n(r.att) + "</td><td>" + (pct(r) * 100).toFixed(1) + "% ± " + (ci(r) * 100).toFixed(1) + "</td><td>" +
-          (3 * pct(r)).toFixed(2) + "</td><td>" + (r.ft >= four ? (4 * pct(r)).toFixed(2) : "–") + "</td></tr>";
+          (3 * pct(r)).toFixed(2) + "</td><td>" + (r.ft >= first ? (4 * pct(r)).toFixed(2) : "–") + "</td></tr>";
       }).join("") +
       "</tbody></table></div></details>";
     return { svg: svg, table: table };

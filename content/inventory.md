@@ -142,3 +142,18 @@ Every fact that could appear on the site, with its source. Anything not in this 
 | Diets and nine allergens checked per ingredient; never claims allergen-free | |
 | Pantry with amounts, cook mode with timers, meal calendar, shopping list, daily log against goals, installable PWA with a service worker | |
 | TypeScript, Vite, Vitest, happy-dom, Biome; 59 test files, 104 non-test source files; 69 commits, 2026-10-06 to 2026-11-24 | |
+
+## Final results: Data Dive (Dec 2026)
+Sources: [deck] "Data Dive - NBA 4PT Line" (Google Slides, owned by Kamran, view-only link), [repo:team-Starting-Five-Minus-One], and Kamran (2026-12-06).
+| Fact | Source / note |
+|---|---|
+| Placed top 5 at the Data Dive, presenting to industry professionals; the Data Dive is the showcase of Illinois' largest data science club | Kamran. Shown on the NBA card badge ("Top 5 · Data Dive") and under Leadership & activities. |
+| Team of 4: Nitin Malli, Tanish Dundi, Kamran Singri, Jivraj Wadhwa | [deck] title slide; Kamran chose "team of 4" (resume said 5) |
+| Research question: where should a 4-point line go, and which types of shooters would it reward? | [deck] slide 5 |
+| Data: NBA.com, 2021-22 to 2025-26 regular seasons, end-of-quarter heaves removed (they go in ~10%) | [deck] slide 7 notes; Kamran's commit 2026-11-30 "Implemented heaves for all the models and graphs" |
+| A 27-ft line turns 22.5% of threes into fours; a 4 at 27–29 ft is worth ~1.44–1.46 vs 1.15 for an average 3, so 27 ft is "too generous" | [deck] slides 9–10 (slide 10 presented by Kamran) |
+| Past 30 ft a 4 is close to an average 3 (~1.24 at 30 ft, 1.14 at 31 ft); ~3.7% of threes come from there; the team chose 30 ft | [deck] slide 11 (Kamran) |
+| k-means: 250 player-seasons, 5 standardized features (corner share, 28–29 ft share, 30+ ft share, standard 3P%, 3PA per game), 3 clusters by silhouette + interpretability (silhouette ~0.23); deep creators ~0.22 PPG vs ~0.04 and ~0.02 | [deck] slides 14–15 (15 by Kamran); `kmeans_results.png`, notebook now committed (91 KB) |
+| Combined k-means + Monte Carlo: 0–30% of 28–29 ft shots moved back; deep creators +0.22 → +0.29 PPG (+33%), others ≤ 0.07; 90% ranges don't overlap; 10,000 simulated seasons | [deck] slide 20 (Kamran); `four_point_by_type.csv`/`.png`; Kamran's commits 2026-11-25/26 |
+| Monte Carlo simulation and backtest built by teammates | [repo] commits by mallinitin14; [deck] slides 18–19 (Nitin) |
+| Left out on Kamran's instruction: the shot heatmap and the 4-point threat ratings (added to the repo late, not in the presentation) | Kamran, 2026-12-06 |

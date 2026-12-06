@@ -37,6 +37,7 @@
   --accent-ink: #ffffff;
   --accent-soft: rgba(165, 61, 27, 0.1);
   --focus: #a53d1b;
+  --sprite-tray: #efebe3;     /* the game sprites were drawn for a light ground */
 
   --serif: "Source Serif 4", "Iowan Old Style", "Charter", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -60,6 +61,7 @@
     --accent-ink: #161513;
     --accent-soft: rgba(240, 144, 110, 0.12);
     --focus: #f0906e;
+    --sprite-tray: #c9c3b8;   /* still light enough for the dark sprites, without the glare */
   }
 }
 :root[data-theme="dark"] {
@@ -74,6 +76,7 @@
   --accent-ink: #161513;
   --accent-soft: rgba(240, 144, 110, 0.12);
   --focus: #f0906e;
+  --sprite-tray: #c9c3b8;
 }
 
 /* ---------- Base ---------- */
@@ -99,10 +102,18 @@ img, svg { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { color: var(--accent); }
 p { margin: 0 0 1em; }
-h1, h2, h3 { line-height: 1.2; margin: 0; font-weight: 600; }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; font-weight: 600; }
 ul, ol { margin: 0; padding: 0; }
 code { font-family: var(--mono); font-size: 0.85em; background: var(--surface); padding: 0.1em 0.35em; border-radius: 3px; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+/* No one-word last lines in body copy; headings break evenly */
+p, li, dd, figcaption { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+/* Browser surfaces in the site's own colors */
+::selection { background: color-mix(in srgb, var(--accent) 28%, var(--bg)); color: var(--text); }
+.table-wrap, .code-excerpt { scrollbar-color: var(--tick) transparent; }
+.data-table table { font-variant-numeric: tabular-nums; }
 
 .mono { font-family: var(--mono); letter-spacing: 0; }
 .small { font-size: 0.8rem; }
@@ -136,8 +147,11 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--surface); 
 .brand:hover { border-color: var(--accent); }
 .site-nav nav { margin-left: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 @media (max-width: 720px) {
-  .site-nav nav { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
-  .nav-links { padding-right: 1.5rem; }
+  /* A fixed-width fade hints the strip scrolls; the trailing spacer is wider than the fade,
+     so the last link ("Contact") clears it when the strip is scrolled to the end.
+     (Padding on a flex scroller doesn't extend its scroll width in every browser; a spacer does.) */
+  .site-nav nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent); }
+  .nav-links::after { content: ""; flex: 0 0 2.5rem; }
 }
 .site-nav nav::-webkit-scrollbar { display: none; }
 .nav-links { list-style: none; display: flex; gap: 0.25rem; }
@@ -165,13 +179,24 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--surface); 
 }
 .section h2 { font-size: clamp(1.5rem, 3vw, 1.85rem); margin-bottom: 1.5rem; letter-spacing: -0.01em; }
 .sec-num { display: inline-block; min-width: 2.6rem; font-size: 0.8rem; font-weight: 400; color: var(--accent); vertical-align: 0.3em; }
-.h-sub { margin-top: 3.5rem; font-size: 1.35rem !important; }
+/* Sub-heading inside a section (Other projects, Leadership & activities) */
+.section .h-sub { margin: 3.5rem 0 1.25rem; font-size: 1.35rem; letter-spacing: -0.01em; }
 
 /* ---------- Intro ---------- */
-.intro { padding: clamp(3.5rem, 11vw, 7.5rem) 0 clamp(1rem, 3vw, 2rem); }
-.kicker { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
-.intro h1 { font-size: clamp(2.75rem, 8vw, 4.5rem); letter-spacing: -0.025em; font-weight: 600; margin-bottom: 1.25rem; }
+.intro { padding: clamp(3rem, 9vw, 6rem) 0 clamp(1rem, 3vw, 2rem); }
+.intro h1 { font-size: clamp(2.75rem, 8vw, 4.5rem); letter-spacing: -0.025em; font-weight: 600; margin-bottom: 0.9rem; }
+/* The at-a-glance facts a recruiter screens on, right under the name */
+.creds { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 0; margin: 0 0 1.5rem; font-size: 0.85rem; color: var(--muted); }
+.creds li { white-space: nowrap; }
+/* Separator rides at the end of each item, so a wrapped line never starts with a dot */
+.creds li:not(:last-child)::after { content: "·"; padding: 0 0.6em; color: var(--tick); }
 .lede { font-size: clamp(1.2rem, 2.2vw, 1.375rem); line-height: 1.5; max-width: 36rem; }
+/* The ask, led by a short red-pen tick so it reads as the point of the page */
+.seeking { font-weight: 600; margin: 0; max-width: 36rem; }
+.seeking::before {
+  content: ""; display: inline-block; width: 1.25rem; height: 2px; margin-right: 0.6rem;
+  background: var(--accent); vertical-align: 0.3em;
+}
 .link-row { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
 .link-row.plain { gap: 1.25rem; margin-top: 1rem; font-family: var(--mono); font-size: 0.875rem; }
 
@@ -190,12 +215,9 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--surface); 
 .prose p { max-width: var(--measure); }
 
 /* ---------- Timeline (vertical axis with ticks) ---------- */
-.timeline { list-style: none; position: relative; padding-left: 1.5rem; border-left: 1px solid var(--rule); }
-.tl-item { position: relative; padding-bottom: 2.25rem; }
-.tl-item:last-child { padding-bottom: 0.25rem; }
-.tl-item::before { content: ""; position: absolute; left: -1.5rem; top: 0.75rem; width: 0.9rem; height: 1px; background: var(--tick); }
+/* Experience shares the date-column layout used by Activities and Education (below) */
 .tl-when { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.25rem; }
-.tl-body h3, .acts h3, .edu h3 { font-size: 1.2rem; margin-bottom: 0.15rem; }
+.tl-body h3, .acts h4, .edu h3 { font-size: 1.2rem; margin-bottom: 0.15rem; }
 .at { font-weight: 400; color: var(--muted); }
 .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.6rem; }
 .edu .meta { font-family: var(--serif); font-size: 1.05rem; color: var(--text); margin-bottom: 0.25rem; }
@@ -212,22 +234,16 @@ details.more ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
 details.more li { margin-bottom: 0.35rem; }
 
 /* ---------- Projects ---------- */
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: -0.25rem 0 2rem; }
-.chip {
-  font-family: var(--mono); font-size: 0.8rem; min-height: 2.25rem; padding: 0.3rem 0.8rem; cursor: pointer;
-  background: transparent; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px;
-}
-.chip:hover { color: var(--text); border-color: var(--text); }
-.chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-.filter-count { margin: 0 0 0 0.5rem; font-size: 0.8rem; color: var(--muted); }
-
 .project {
   display: grid; gap: 1.5rem; padding: 2.25rem 0; border-top: 1px solid var(--rule);
 }
 .project:first-child { border-top: 0; padding-top: 0.5rem; }
 @media (min-width: 880px) {
   .project { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: start; }
+  /* A featured project without a visual yet (Simmer) reads as one text column, not half a row */
+  .project.no-visual { grid-template-columns: minmax(0, 1fr); }
 }
+.project.no-visual .project-text { max-width: var(--measure); }
 .idx { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
 .project h3 { font-size: clamp(1.4rem, 2.6vw, 1.7rem); margin-bottom: 0.6rem; letter-spacing: -0.01em; }
 .project h3 a { text-decoration: none; }
@@ -241,13 +257,15 @@ details.more li { margin-bottom: 0.35rem; }
 .project-links a:hover { text-decoration: underline; }
 
 .visual { margin: 0; }
-.visual figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.45; }
+.visual figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.45; max-width: 72ch; }
 .visual-sprites .sprite-row, .visual-image img, .chart-wrap, .board {
   background: var(--surface); border: 1px solid var(--rule); border-radius: 4px;
 }
 .visual-sprites .sprite-row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: end; gap: 0.75rem; padding: 1.5rem 1rem; }
 .visual-sprites img { width: clamp(44px, 9vw, 72px); height: auto; image-rendering: auto; }
 .visual-image img { width: 100%; height: auto; }
+.visual-image .zoom { display: block; cursor: zoom-in; }
+.visual-image .zoom img { background: #fff; }
 
 .board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; padding: 0.9rem; max-width: 24rem; }
 .cell {
@@ -260,6 +278,10 @@ details.more li { margin-bottom: 0.35rem; }
 .cell.inf { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
 /* Chart */
+/* Keyboard hint, shown only once focus is inside the chart (that is when it is needed) */
+.chart-hint { display: none; font-size: 0.75rem; color: var(--muted); margin: 0.4rem 0 0; }
+.chart-wrap:focus-within + .chart-hint { display: block; }
+.chart-takeaway { font-weight: 600; font-size: 1.05rem; line-height: 1.35; margin: 0 0 0.6rem; }
 .chart-wrap { position: relative; padding: 0.5rem 0.25rem 0.25rem; }
 .chart { width: 100%; height: auto; overflow: visible; font-family: var(--mono); }
 .chart-wrap .chart { max-width: none; }
@@ -268,6 +290,7 @@ details.more li { margin-bottom: 0.35rem; }
 .chart .axis-label { fill: var(--muted); font-size: 11px; }
 .chart .ref { stroke: var(--tick); stroke-width: 1; stroke-dasharray: 3 3; }
 .chart .ref-label { fill: var(--muted); font-size: 11px; }
+.chart .err { stroke: var(--accent); stroke-opacity: 0.4; stroke-width: 2; stroke-linecap: round; }
 .chart .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .chart .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
 .chart .hit { fill: transparent; }
@@ -275,6 +298,18 @@ details.more li { margin-bottom: 0.35rem; }
 .chart .pt:hover .dot, .chart .pt:focus .dot, .chart .pt.on .dot { r: 6.5; }
 .chart .pt:focus-visible .hit { stroke: var(--focus); stroke-width: 2; }
 .chart .direct { fill: var(--text); font-size: 12px; font-weight: 500; }
+/* Expected-points chart: worth 4 (the argument) in the red pen, worth 3 in pencil grey */
+.chart .line.as3 { stroke: var(--muted); stroke-width: 1.5; }
+.chart .dot.as3 { fill: var(--muted); }
+.chart .err.as3 { stroke: var(--muted); stroke-opacity: 0.45; }
+.chart .ref.four { stroke: var(--accent); stroke-dasharray: none; stroke-opacity: 0.7; }
+.chart .ref-label.four, .chart .direct.as4 { fill: var(--accent); }
+.chart .direct.as3 { fill: var(--muted); }
+.chart .direct.as3, .chart .direct.as4 { font-size: 11px; }
+/* The 27-ft first idea: same red pen, faded, so 30 ft reads as the answer */
+.chart .faded { opacity: 0.4; }
+.chart .ref.first { stroke: var(--accent); stroke-opacity: 0.4; }
+.chart .ref-label.first { fill: var(--muted); }
 .tip {
   position: absolute; pointer-events: none; transform: translate(-50%, -100%);
   background: var(--text); color: var(--bg); font-family: var(--mono); font-size: 0.75rem; line-height: 1.3;
@@ -292,20 +327,21 @@ details.more li { margin-bottom: 0.35rem; }
 .others { list-style: none; display: grid; gap: 0; }
 .other { padding: 1.25rem 0; border-top: 1px solid var(--rule); max-width: var(--measure); }
 .other:first-child { border-top: 0; padding-top: 0; }
-.other h3 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+.other h4 { font-size: 1.15rem; margin-bottom: 0.35rem; }
 .other p { margin-bottom: 0.4rem; }
 .other .muted { font-size: 0.98rem; }
 @media (min-width: 880px) {
-  .others { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  /* Fits however many other projects there are, without leaving an empty column */
+  .others { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2.5rem; }
   .other, .other:first-child { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
 }
 
 /* ---------- Education, skills, activities ---------- */
-.edu, .acts { list-style: none; display: grid; gap: 1.75rem; }
-.edu li, .acts li { display: grid; gap: 0.15rem; }
+.timeline, .edu, .acts { list-style: none; display: grid; gap: 1.75rem; }
+.tl-item, .edu li, .acts li { display: grid; gap: 0.15rem; }
 @media (min-width: 640px) {
-  .edu li, .acts li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.25rem; }
-  .edu .tl-when, .acts .tl-when { padding-top: 0.3rem; }
+  .tl-item, .edu li, .acts li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.25rem; }
+  .tl-item .tl-when, .edu .tl-when, .acts .tl-when { padding-top: 0.3rem; }
 }
 .edu .muted { margin-bottom: 0.2rem; font-size: 1rem; }
 .acts p { margin-bottom: 0; }
@@ -314,6 +350,12 @@ details.more li { margin-bottom: 0.35rem; }
 @media (min-width: 640px) { .skills div { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.25rem; } }
 .skills dt { font-size: 0.8rem; color: var(--muted); padding-top: 0.2rem; }
 .skills dd { margin: 0; }
+/* Education and skills share one compact band on wide screens */
+@media (min-width: 880px) {
+  .edu-band { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  .edu-band .skills { margin: 0; padding: 0 0 0 1.75rem; border-top: 0; border-left: 1px solid var(--rule); gap: 1.1rem; }
+  .edu-band .skills div { grid-template-columns: 1fr; gap: 0.1rem; }
+}
 
 /* ---------- Contact & footer ---------- */
 .contact { padding-bottom: clamp(3rem, 8vw, 5rem); }
@@ -332,8 +374,16 @@ details.more li { margin-bottom: 0.35rem; }
 .crumb { font-size: 0.85rem; margin: 0 0 2.5rem; }
 .crumb a { color: var(--muted); text-decoration: none; }
 .crumb a:hover { color: var(--accent); }
-.page-head h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
+.page-head h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+/* Context line under a page title (team, dates), same role as the homepage's at-a-glance line */
+.page-meta { font-size: 0.85rem; color: var(--muted); margin: 0 0 1.25rem; }
 .page-head .lede { margin-bottom: 0.75rem; }
+.code-note { font-size: 0.8rem; color: var(--muted); margin: 0.25rem 0 0; }
+.page-links { margin-top: 1rem; }
+/* The ask at the end of every write-up */
+.page-cta { margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.page-cta .link-row { margin-top: 1.25rem; }
+.page-cta + .next { margin-top: 2.25rem; }
 .page-visual { margin: 2rem 0 0.5rem; }
 .page section { margin-top: 2.75rem; }
 .page section::before {
@@ -360,6 +410,13 @@ details.more li { margin-bottom: 0.35rem; }
 .dg-label { font-size: 0.72rem; color: var(--muted); margin: 0 0 0.4rem; }
 .dg ul { list-style: none; }
 .dg li { font-size: 0.95rem; padding: 0.15rem 0; }
+/* In a homepage project card the diagram gets columns by the card's own width, not the
+   viewport's: three when they fit unwrapped, two on narrow cards, one on the smallest. */
+.project-visual { container-type: inline-size; }
+.project-visual .diagram { gap: 0.75rem 1rem; grid-template-columns: minmax(0, 1fr); }
+.project-visual .dg li { font-size: 0.875rem; white-space: nowrap; }
+@container (min-width: 23rem) { .project-visual .diagram { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 33rem) { .project-visual .diagram { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .dg li::before { content: "├ "; font-family: var(--mono); color: var(--tick); }
 .dg li:last-child::before { content: "└ "; }
 .code-excerpt { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem; overflow-x: auto; font-size: 0.8rem; line-height: 1.55; }
@@ -370,8 +427,28 @@ details.more li { margin-bottom: 0.35rem; }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
-/* Sprites were drawn for a light background, so keep their tray light in both themes. */
-.visual-sprites .sprite-row { background: #efebe3; border-color: var(--rule); }
+/* Sprites were drawn for a light background, so their tray stays light; dark mode dims it. */
+.visual-sprites .sprite-row { background: var(--sprite-tray); border-color: var(--rule); }
+
+/* ---------- Touch: every control gets a 44px target; mouse layouts stay as drawn ---------- */
+@media (pointer: coarse) {
+  .nav-links a { padding-block: 0.75rem; }
+  .theme-toggle { width: 2.75rem; height: 2.75rem; }
+  .btn, .btn-small { min-height: 2.75rem; }
+  .project-links a { padding-block: 0.7rem; }
+  .link-row.plain a, .footer-inner a, .crumb a { display: inline-block; padding-block: 0.75rem; }
+  details.more summary, .data-table summary { min-height: 2.75rem; display: flex; align-items: center; }
+  /* Small visible marks that keep their look: widen only the hit area */
+  .brand, .email { position: relative; }
+  .brand::after { content: ""; position: absolute; inset: -0.7rem; }
+  .email::after { content: ""; position: absolute; inset: -0.55rem 0; }
+}
+
+/* Phones: the four hero links sit as an even 2×2 block instead of 3 + 1 orphan */
+@media (max-width: 30rem) {
+  .intro .link-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intro .link-row .btn { width: 100%; justify-content: center; }
+}
 
 /* ---------- Print: a clean, resume-like printout ---------- */
 @media print {
@@ -381,12 +458,15 @@ details.more li { margin-bottom: 0.35rem; }
   @page { margin: 1.6cm 1.8cm; }
   html { scroll-padding-top: 0; }
   body { font-size: 10.5pt; line-height: 1.45; background: #fff; color: #000; }
-  .site-nav, .skip, .theme-toggle, .filters, .copy, .copied, .data-table, .project-visual,
+  .site-nav, .skip, .theme-toggle, .copy, .copied, .data-table, .project-visual,
   .project-links, .site-footer p:last-child, .link-row.plain, details.more summary { display: none !important; }
   .intro { padding: 0 0 0.5cm; }
   .intro h1 { font-size: 26pt; margin-bottom: 0.2cm; }
   .lede { font-size: 11.5pt; }
-  .kicker { margin-bottom: 0.2cm; }
+  .creds { margin-bottom: 0.25cm; }
+  .seeking::before { display: none; }
+  .edu-band { display: block; }
+  .edu-band .skills { border: 0; padding: 0.3cm 0 0; }
   .link-row { margin-top: 0.3cm; gap: 0.3cm 0.6cm; }
   .btn, .btn-primary { border: 0; padding: 0; min-height: 0; background: none; color: #000; font-size: 9pt; }
   .btn[href^="http"]::after { content: " " attr(href); color: #333; }
@@ -402,18 +482,17 @@ details.more li { margin-bottom: 0.35rem; }
   .other, .other:first-child { padding: 0.25cm 0; border-top: 1px solid #ddd; break-inside: avoid; }
   .tl-item, .edu li, .acts li { break-inside: avoid; padding-bottom: 0.3cm; }
   details.more > ul { display: block; }
-  .h-sub { margin-top: 0.5cm; }
+  .section .h-sub { margin: 0.5cm 0 0.2cm; font-size: 12pt; }
   .email { border: 0; color: #000; }
   .contact { padding-bottom: 0; }
   a { text-decoration: none; }
-  .page-visual, .extra .visual-image, .extra .visual-sprites, .crumb, .next { display: none !important; }
+  .page-visual, .extra .visual-image, .extra .visual-sprites, .crumb, .next, .page-cta { display: none !important; }
 }
 
 /* ---------- Small details: 404, focus, anchors ---------- */
-.nf-title { font-size: clamp(2.25rem, 7vw, 3.5rem); letter-spacing: -0.02em; margin: 0 0 1rem; }
-.page .wrap > .kicker { margin-top: clamp(2rem, 8vw, 5rem); }
+.nf-title { font-size: clamp(2.25rem, 7vw, 3.5rem); letter-spacing: -0.02em; margin: clamp(2rem, 8vw, 5rem) 0 0.75rem; }
 /* Visible, consistent focus rings on every interactive thing */
-.btn:focus-visible, .chip:focus-visible, .theme-toggle:focus-visible, .brand:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.btn:focus-visible, .theme-toggle:focus-visible, .brand:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .nav-links a:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 3px; }
 details > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 .code-excerpt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

@@ -10,9 +10,12 @@ window.SITE = {
   person: {
     name: "Kamran Singri",
     initials: "KS",
-    oneLiner: "UIUC · Statistics & CS · data science",
+    // Short facts shown right under the name, in this order.
+    credentials: ["Statistics & CS at UIUC", "Class of 2029", "James Scholar Honors", "GPA 4.0"],
     intro:
-      "I'm a first-year at the University of Illinois Urbana-Champaign. I'm most comfortable in Python and Java, I'm most interested in data science, and I'm open to software engineering roles too.",
+      "I'm a first-year drawn to data science. This fall I worked out where an NBA four-point line should go with my Data Science Club team, and I'm building Simmer, a recipe and nutrition web app. Before that, I built games and simulations in Java.",
+    // The ask, shown in the hero under the intro.
+    seeking: "Looking for data science and software engineering internships.",
     email: "kamransingri@gmail.com",
     github: "https://github.com/kamransingri",
     linkedin: "https://www.linkedin.com/in/kamran-singri-745344428/",
@@ -22,11 +25,25 @@ window.SITE = {
   },
 
   about: [
-    "I study Statistics & Computer Science at UIUC as part of the James Scholar Honors Program. A lot of what I've built so far is in Java: games and simulations with a lot of moving objects. Lately I've been pulling toward data. This semester I'm on a Data Science Club team looking at what a four-point line would mean for NBA shooters, and I've started a project tracking how reliable Champaign's buses actually are.",
+    "I study Statistics & Computer Science at UIUC in the James Scholar Honors Program. A lot of what I've built so far is in Java: games and simulations with a lot of moving objects. Lately I've been pulling toward data, and both of my projects this fall lean on it: the NBA analysis, and the nutrition matching behind Simmer, which I'm writing in TypeScript. I've also started a project tracking how reliable Champaign's buses actually are.",
     "Before college I mentored elementary schoolers through Computer Science Kids, tutored high school students in math, and ran track. I've also packed meals with Kids Against Hunger since 2016. Away from the keyboard, most of my free time goes to sports, music, the gym and cooking."
   ],
 
+  // Newest first (by end date).
   experience: [
+    {
+      role: "Tutor",
+      org: "Math Tutoring",
+      place: "Hoffman Estates, IL",
+      start: "Sep 2025",
+      end: "Jan 2026",
+      summary:
+        "Tutored high school students twice a week in everything from geometry to calculus.",
+      details: [
+        "Worked one on one with 5+ students a session, using visual demonstrations and worked examples.",
+        "Worked with the other tutors on different ways to explain a topic when a student was stuck."
+      ]
+    },
     {
       role: "Mentor",
       org: "Computer Science Kids",
@@ -40,163 +57,68 @@ window.SITE = {
         "Ran large-group activities for up to 60 students per session.",
         "Designed and ran hands-on activities with a team of other mentors to reinforce core CS concepts."
       ]
-    },
-    {
-      role: "Tutor",
-      org: "Math Tutoring",
-      place: "Hoffman Estates, IL",
-      start: "Sep 2025",
-      end: "Jan 2026",
-      summary:
-        "Tutored high school students twice a week in everything from geometry to calculus.",
-      details: [
-        "Worked one on one with 5+ students a session, using visual demonstrations and worked examples.",
-        "Worked with the other tutors on different ways to explain a topic when a student was stuck."
-      ]
     }
   ],
 
-  /* Projects. featured: true → big entry with its own page at projects/<slug>.html.
-     tags drive the filter buttons. visual.type: "sprites" | "chart" | "board" | "image" */
+  /* Projects, in display order. featured: true → big entry on the homepage. A page: {...} block → its own write-up at projects/<slug>.html (featured or not).
+     tags are metadata only. visual.type: "sprites" | "chart" | "board" | "image" | "diagram" */
   projects: [
-    {
-      slug: "space-tower-defense",
-      title: "Space Tower Defense",
-      featured: true,
-      summary:
-        "A lane-based tower defense game in Java. Robot defenders hold off waves of alien invaders.",
-      tags: ["Java", "Games"],
-      stack: ["Java", "JavaFX", "OOP"],
-      links: [],
-      visual: {
-        type: "sprites",
-        caption: "Sprites from the game: three robot defenders and two of the aliens.",
-        images: [
-          { src: "assets/img/pvz/defenders/RobotShooter.webp", alt: "Robot Shooter defender sprite" },
-          { src: "assets/img/pvz/defenders/RobotShield.webp", alt: "Robot Shield defender sprite" },
-          { src: "assets/img/pvz/defenders/RobotMineActivated.webp", alt: "Robot Mine defender sprite" },
-          { src: "assets/img/pvz/enemies/BasicAlien.webp", alt: "Basic Alien enemy sprite" },
-          { src: "assets/img/pvz/enemies/DashingAlien.webp", alt: "Dashing Alien enemy sprite" }
-        ]
-      },
-      page: {
-        question:
-          "What does it take to build a real-time game with an economy, waves that get harder, and lots of different objects interacting every frame?",
-        built: [
-          "A lane-based tower defense game: robot defenders hold the rows while waves of aliens push in.",
-          "Enemies and defenders are two class hierarchies built on inheritance and polymorphism: Basic, Dashing and Stealer aliens on one side, Shooter, Shield and Mine robots on the other.",
-          "A new wave spawns every 30 seconds, with a randomized mix of enemies and difficulty that scales up as the game goes on.",
-          "The economy runs on collectable Energy, and power-ups can slow enemies down or speed up defender attacks."
-        ],
-        extras: [
-          {
-            type: "diagram",
-            caption: "How the game is organized: two class hierarchies plus the systems that drive them.",
-            groups: [
-              { label: "Aliens (enemy hierarchy)", items: ["Basic Alien", "Dashing Alien", "Stealer Alien"] },
-              { label: "Robots (defender hierarchy)", items: ["Robot Shooter", "Robot Shield", "Robot Mine"] },
-              { label: "Systems", items: ["30-second wave timer", "Energy economy", "Power-ups", "JavaFX game loop"] }
-            ]
-          },
-          {
-            type: "sprites",
-            caption: "More of the game's sprites: Energy, the two power-ups, the Stealer Alien and the Shooter's laser.",
-            images: [
-              { src: "assets/img/pvz/Energy.webp", alt: "Energy pickup sprite" },
-              { src: "assets/img/pvz/PowerUpSlowDownEnemy.webp", alt: "Slow-down-enemies power-up sprite" },
-              { src: "assets/img/pvz/PowerUpSpeedUpDefenderAttack.webp", alt: "Speed-up-defenders power-up sprite" },
-              { src: "assets/img/pvz/enemies/StealerAlien.webp", alt: "Stealer Alien sprite" },
-              { src: "assets/img/pvz/projectiles/RobotShooterLaser.webp", alt: "Robot Shooter laser sprite" }
-            ]
-          }
-        ],
-        techniques: [
-          ["Inheritance & polymorphism", "Separate enemy and defender hierarchies, so each alien or robot type is its own subclass."],
-          ["Real-time game loop", "JavaFX Canvas driven by an AnimationTimer, coordinating 10+ kinds of interacting objects."],
-          ["Collision & targeting", "Collision detection, plus row-based targeting so defenders only engage aliens in their own lane."],
-          ["Timed systems", "A 30-second wave timer with randomized wave composition and scaling difficulty."]
-        ],
-        learned:
-          "This project was a real workout in object-oriented design. With six unit types, an economy and a wave system all running in one loop, the class hierarchies are what keep the game manageable.",
-        note: "Code isn't public yet."
-      }
-    },
     {
       slug: "nba-four-point-line",
       title: "NBA Four-Point Line",
       featured: true,
-      status: "In progress",
+      status: "Top 5 · Data Dive",
       summary:
-        "Data Science Club team project on a hypothetical NBA four-point line, built on five seasons of shot-distance data for the league's top 3-point shooters.",
+        "Where should an NBA four-point line go, and which shooters would it reward? Our Data Science Club team of four answered 30 feet, where a small group of deep-range shooters gets most of the benefit. We placed top 5 at the club's Data Dive, presenting to industry professionals.",
       tags: ["Python", "Data"],
-      stack: ["Python", "pandas", "Team project"],
-      context: "UIUC Data Science Club · team project · Fall 2026",
+      stack: ["Python", "pandas", "k-means", "Monte Carlo"],
+      context: "UIUC Data Science Club · team of 4 · Aug – Dec 2026",
       links: [
-        { label: "Team repo", href: "https://github.com/UIUC-DSC/team-Starting-Five-Minus-One" }
+        { label: "Team repo", href: "https://github.com/UIUC-DSC/team-Starting-Five-Minus-One" },
+        // Kamran owns the deck; "anyone with the link" is view-only (checked 2026-12-06).
+        { label: "Slides", href: "https://docs.google.com/presentation/d/1PUCPmxxfHdEpIO5A1M9VG80VxAsdOfnfgMloyfuSz9A/edit?usp=sharing" }
       ],
       visual: {
         type: "chart",
+        // From charts.nba.rows: 27-28 ft as a 4 = 1.46 and 1.44; 30-33 ft = 1.24, 1.14, 1.34, 1.24; average three 1.15.
+        takeaway: "Past 27 feet a 4 would be worth about 1.45 points, far above an average three. Past 30 feet it's close to the average, so we put the line at 30.",
         caption:
-          "3-point percentage by shot distance, top-50 3PM shooters per season, 2021-22 to 2025-26. I computed it from the team's dataset for this site; it isn't a team result.",
+          "Expected points per shot is the make rate times what the shot is worth. This is the analysis I built for the team, redrawn from its dataset: each season's 50 players with the most made threes, 2021-22 to 2025-26. Faded points show what a 27-ft line would pay. Bars are 95% confidence intervals.",
         source: "nba"
       },
       page: {
         question:
-          "What could a four-point line look like in the NBA? Our team in UIUC's Data Science Club is exploring that with real shooting data.",
+          "Where should a four-point line go, and which types of shooters would it reward? Steph Curry and Damian Lillard pushing the limits of long-range shooting got our team curious, and the NBA has considered a four-point line before.",
         built: [
-          "The team's dataset covers the top 50 three-point makers in each season from 2021-22 to 2025-26. It gives makes and attempts at every distance, foot by foot from the arc out to 40+ ft, plus distance-bucket summaries for each player.",
-          "My part so far: I reorganized the repo and set up the project's structure. I renamed the loader to `nba_four_point_datasets.py` and created `nba_four_point_graphs.py`, which imports the loaded DataFrame so graphing code stays separate from data loading.",
-          "The analysis itself is still in progress with the team."
+          "I built the expected-points analysis that picked the line. A 27-ft line would turn 22.5% of all threes into fours, each worth about 1.45 points against 1.15 for an average three, so it would hand out points on shots players already take. Past 30 ft a 4 is close to an average three and only about 3.7% of threes come from there, so we chose 30 ft. The chart above redraws it.",
+          "I built the k-means model that sorts 250 player-seasons into three shooter types, using five standardized features: where a player's threes come from, his accuracy, and his volume. Deep-range creators would gain about 0.22 extra points per game; volume above-the-break and corner shooters about 0.04 and 0.02.",
+          "I combined the k-means types with the team's Monte Carlo simulation to see what happens when players move back. As 0% to 30% of their 28–29 ft shots move past the line, deep-range creators go from +0.22 to +0.29 points per game (up 33%), while the other types stay at or below +0.07. The 90% ranges never overlap, so the gap isn't noise.",
+          "I removed end-of-quarter heaves from every model and graph. They go in only about 10% of the time and made deep shooting look much worse than it is.",
+          "Teammates built the Monte Carlo simulation (10,000 simulated seasons per player-season) and backtested it on 2024-25 and 2025-26; I helped define what it would model.",
+          "We presented at the club's Data Dive to a panel of industry professionals and placed top 5."
         ],
         extras: [
           {
-            type: "code",
-            file: "nba_four_point_graphs.py",
-            caption: "The graphing module I set up (the full file as committed). It pulls in the loaded DataFrame from the dataset module so graph code stays separate.",
-            text: "#MAKE GRAPHS HERE\nimport pandas as pd\n#Imports other python file so we can use its variables and functions\nimport nba_four_point_datasets\n#To access these var and functions do file name.variable_name or file name.function_name\nprint(nba_four_point_datasets.df)"
+            type: "image",
+            src: "assets/img/nba-kmeans.png", w: 1950, h: 750, zoom: true,
+            alt: "Two charts from the k-means model. Left: 250 player-seasons plotted by share of threes from 30+ feet against 3-point percentage, colored by shooter type. Right: extra points per game from 30+ foot makes by type, about 0.22 for deep-range creators and under 0.05 for the other two.",
+            caption: "My k-means output from the team repo: the three shooter types (left) and who a 4-point line would reward if nobody changed how they shoot (right). Tap to open it full size."
+          },
+          {
+            type: "image",
+            src: "assets/img/nba-move-back.png", w: 1350, h: 750, zoom: true,
+            alt: "Bar chart of extra points per game by shooter type as 0, 10, 20 and 30 percent of 28 to 29 foot shots move back past the line. Deep-range creators rise from about 0.22 to 0.29; volume above-the-break and corner shooters stay below 0.07.",
+            caption: "My combined k-means and Monte Carlo model: extra points per game by shooter type as players move back, each bar the average of 10,000 simulated seasons. Tap to open it full size."
           }
         ],
         techniques: [
-          ["pandas", "Loading the shot-distance CSVs into DataFrames."],
-          ["Module structure", "Separating data loading from graphing so teammates can work on graphs without touching the data-loading code."],
-          ["Git with a team", "Working in a shared repo in the club's GitHub organization."]
+          ["Expected points per shot", "Make rate times point value at every foot, as a 3 and as a 4, compared with the average three to place the line."],
+          ["k-means clustering", "Unsupervised shooter types from five standardized features; three clusters chosen by silhouette score and how clearly the groups could be explained."],
+          ["Monte Carlo + k-means", "Each shooter type run through 10,000 simulated seasons under move-back scenarios, reported with 90% ranges."]
         ],
         learned:
-          "So far, mostly how to work in a shared repo: with loading and graphing in separate files, teammates can work in parallel. The chart on this page is my own quick look at the data. Accuracy drops steadily past the current line, and very few shots come from 30+ feet, so any four-point estimate that far out rests on small samples.",
+          "Our first answer was wrong in an instructive way: 27 ft looked reasonable until expected points showed it would give away points on ordinary long threes. I also learned to say how sure we are. The 90% ranges are what let us claim the gap between shooter types is real, and we said plainly where the data is thin: most corner and volume shooters have few deep attempts, so their gains are estimates.",
         note: ""
-      }
-    },
-    {
-      slug: "connect-4-variant",
-      title: "Connect 4: Custom Variant",
-      featured: true,
-      summary:
-        "Connect 4 with a shop and special pieces: bombs, line-clearers, and an infection piece that spreads across the board.",
-      tags: ["Java", "Games"],
-      stack: ["Java", "JavaFX", "Algorithms"],
-      links: [],
-      visual: {
-        type: "board",
-        caption:
-          "Illustration, not a screenshot: the infector (●) lands and captures connected opponent pieces breadth-first. Numbers are generations; the real piece stops at 20 tiles. Dark pieces are the player's own."
-      },
-      page: {
-        question:
-          "What happens to Connect 4 if players can earn currency and spend it on pieces that change the board?",
-        built: [
-          "Classic Connect 4, plus an in-game currency and a shop.",
-          "Four special pieces, each with its own logic: a bomb, a shrapnel bomb, a line-clearer, and an infector.",
-          "The infector spreads to neighboring opponent tiles one generation at a time (breadth-first), capped at 20 tiles.",
-          "Each piece type is its own class, so adding a new piece doesn't touch the core game logic."
-        ],
-        techniques: [
-          ["Breadth-first spread", "The infection expands one generation at a time from where it lands, up to 20 tiles."],
-          ["Modular piece classes", "Special pieces plug into the board without changes to the core turn logic."],
-          ["JavaFX animation", "Timed effects and animations driven by an AnimationTimer."]
-        ],
-        learned:
-          "The infection piece is where breadth-first search stopped being abstract for me: handle one generation, then the next, and stop at a cap. Keeping every special piece in its own class also made the shop easy to extend.",
-        note: "Code isn't public yet."
       }
     },
     {
@@ -256,6 +178,118 @@ window.SITE = {
       }
     },
     {
+      slug: "space-tower-defense",
+      title: "Space Tower Defense",
+      featured: true,
+      summary:
+        "A lane-based tower defense game in Java. Robot defenders hold off waves of alien invaders.",
+      tags: ["Java", "Games"],
+      stack: ["Java", "JavaFX", "Object-oriented design"],
+      links: [],
+      // The class structure shows the engineering; the sprites live on the write-up page.
+      visual: {
+        type: "diagram",
+        caption: "How the game is organized: two class hierarchies plus the systems that drive them.",
+        groups: [
+          { label: "Enemy classes", items: ["Basic Alien", "Dashing Alien", "Stealer Alien"] },
+          { label: "Defender classes", items: ["Robot Shooter", "Robot Shield", "Robot Mine"] },
+          { label: "Game systems", items: ["Wave timer (30 s)", "Energy economy", "Power-ups", "JavaFX game loop"] }
+        ]
+      },
+      page: {
+        question:
+          "What does it take to build a real-time game with an economy, waves that get harder, and lots of different objects interacting every frame?",
+        built: [
+          "A lane-based tower defense game: robot defenders hold the rows while waves of aliens push in.",
+          "Enemies and defenders are two class hierarchies built on inheritance and polymorphism: Basic, Dashing and Stealer aliens on one side, Shooter, Shield and Mine robots on the other.",
+          "A new wave spawns every 30 seconds, with a randomized mix of enemies and difficulty that scales up as the game goes on.",
+          "The economy runs on collectable Energy, and power-ups can slow enemies down or speed up defender attacks."
+        ],
+        extras: [
+          {
+            type: "sprites",
+            caption: "Sprites from the game: three robot defenders and two of the aliens.",
+            images: [
+              { src: "assets/img/pvz/defenders/RobotShooter.webp", alt: "Robot Shooter defender sprite" },
+              { src: "assets/img/pvz/defenders/RobotShield.webp", alt: "Robot Shield defender sprite" },
+              { src: "assets/img/pvz/defenders/RobotMineActivated.webp", alt: "Robot Mine defender sprite" },
+              { src: "assets/img/pvz/enemies/BasicAlien.webp", alt: "Basic Alien enemy sprite" },
+              { src: "assets/img/pvz/enemies/DashingAlien.webp", alt: "Dashing Alien enemy sprite" }
+            ]
+          },
+          {
+            type: "sprites",
+            caption: "More of the game's sprites: Energy, the two power-ups, the Stealer Alien and the Shooter's laser.",
+            images: [
+              { src: "assets/img/pvz/Energy.webp", alt: "Energy pickup sprite" },
+              { src: "assets/img/pvz/PowerUpSlowDownEnemy.webp", alt: "Slow-down-enemies power-up sprite" },
+              { src: "assets/img/pvz/PowerUpSpeedUpDefenderAttack.webp", alt: "Speed-up-defenders power-up sprite" },
+              { src: "assets/img/pvz/enemies/StealerAlien.webp", alt: "Stealer Alien sprite" },
+              { src: "assets/img/pvz/projectiles/RobotShooterLaser.webp", alt: "Robot Shooter laser sprite" }
+            ]
+          }
+        ],
+        techniques: [
+          ["Inheritance & polymorphism", "Separate enemy and defender hierarchies, so each alien or robot type is its own subclass."],
+          ["Real-time game loop", "JavaFX Canvas driven by an AnimationTimer, coordinating 10+ kinds of interacting objects."],
+          ["Collision & targeting", "Collision detection, plus row-based targeting so defenders only engage aliens in their own lane."],
+          ["Timed systems", "A 30-second wave timer with randomized wave composition and scaling difficulty."]
+        ],
+        learned:
+          "This project was a real workout in object-oriented design. With six unit types, an economy and a wave system all running in one loop, the class hierarchies are what keep the game manageable.",
+        note: "Code available on request."
+      }
+    },
+    {
+      slug: "simmer",
+      title: "Simmer",
+      featured: true,
+      status: "In progress",
+      summary:
+        "A recipe and nutrition web app with about 4,300 recipes from two free collections. Search by diet, cuisine, allergens and macros, find what you can cook from your pantry, cook step by step with timers, and log meals against daily goals. It installs on a phone and keeps working on a weak signal.",
+      details:
+        "I chose USDA food data for nutrition and wrote the matching behind it: each ingredient is matched to a food, and the matcher leaves an ingredient blank rather than guess. Diets and nine allergens are checked ingredient by ingredient, and the app never claims a recipe is allergen-free. 59 test files back it, including click-through tests that drive the whole app in a simulated browser. I plan the roadmap from feedback from 5 classmates, and I use Claude to speed up development while keeping the code organized and tested.",
+      tags: ["TypeScript"],
+      stack: ["TypeScript", "Vite", "Vitest"],
+      context: "Independent project for CS 124 · Aug 2026 – present",
+      // The repo is private, so the site links the live app, not the code.
+      links: [{ label: "Try it live", href: "https://mise-recipe-box.netlify.app" }]
+      // No write-up page or visual yet: it shows as a text-only featured card.
+    },
+    {
+      slug: "connect-4-variant",
+      title: "Connect 4: Custom Variant",
+      featured: false,
+      summary:
+        "Connect 4 with a shop and special pieces: bombs, line-clearers, and an infection piece that spreads across the board.",
+      tags: ["Java", "Games"],
+      stack: ["Java", "JavaFX", "Algorithms"],
+      links: [],
+      visual: {
+        type: "board",
+        caption:
+          "Illustration, not a screenshot. The infector (●) lands and takes over touching opponent pieces breadth-first: each number is the step a piece was captured on. The real piece stops after 20 tiles. Solid grey pieces are the player's own; outlined ones are the opponent's."
+      },
+      page: {
+        question:
+          "What happens to Connect 4 if players can earn currency and spend it on pieces that change the board?",
+        built: [
+          "Classic Connect 4, plus an in-game currency and a shop.",
+          "Four special pieces, each with its own logic: a bomb, a shrapnel bomb, a line-clearer, and an infector.",
+          "The infector spreads to neighboring opponent tiles one step at a time (breadth-first), capped at 20 tiles.",
+          "Each piece type is its own class, so adding a new piece doesn't touch the core game logic."
+        ],
+        techniques: [
+          ["Breadth-first spread", "The infection expands one step at a time from where it lands, up to 20 tiles."],
+          ["Modular piece classes", "Special pieces plug into the board without changes to the core turn logic."],
+          ["JavaFX animation", "Timed effects and animations driven by an AnimationTimer."]
+        ],
+        learned:
+          "The infection piece is where breadth-first search stopped being abstract for me: handle one step, then the next, and stop at a cap. Keeping every special piece in its own class also made the shop easy to extend.",
+        note: "Code available on request."
+      }
+    },
+    {
       slug: "civ-tycoon",
       title: "Civ Tycoon",
       featured: false,
@@ -285,7 +319,7 @@ window.SITE = {
     {
       school: "University of Illinois Urbana-Champaign",
       degree: "B.S. in Statistics & Computer Science",
-      when: "Expected May 2030",
+      when: "Expected May 2029",
       lines: [
         "James Scholar Honors Program · GPA 4.0 / 4.0",
         "Coursework: Programming in Java, Data Analysis & Visualization, Calculus sequence"
@@ -303,29 +337,36 @@ window.SITE = {
   ],
 
   skills: [
-    ["Languages", "Java (proficient), Python, JavaScript"],
-    ["Data & tools", "pandas, JavaFX, HTML/CSS, Git & GitHub, pytest, Excel, Google Sheets"],
-    ["Spoken", "English, Spanish (conversational; Seal of Biliteracy)"]
+    ["Languages", "Python, Java, TypeScript, JavaScript"],
+    ["Data", "pandas, NumPy, Matplotlib, Jupyter, Excel, Google Sheets"],
+    ["Tools", "Git & GitHub, VS Code, JavaFX, HTML/CSS, Vite, Vitest, pytest"],
+    ["Spoken", "English, Spanish (bilingual proficiency; State Seal of Biliteracy)"]
   ],
 
   activities: [
     {
       role: "Project team member",
       org: "Data Science Club, UIUC",
-      when: "Fall 2026",
-      text: "Team project analyzing a hypothetical NBA four-point line with five seasons of shot-distance data."
+      when: "Aug – Dec 2026",
+      text: "Team of four that worked out where an NBA four-point line should go. We placed top 5 at the Data Dive, where Illinois' largest data science club presents its projects to industry professionals."
     },
     {
       role: "Volunteer",
       org: "Kids Against Hunger",
       when: "2016 – present",
-      text: "Monthly meal-packing for 10+ years. I set up logistics for the annual 5K charity run and onboard new volunteers."
+      text: "Monthly meal-packing events of 50+ volunteers that produce nearly 1,000 meals. After 10+ years, I guide new volunteers into roles, and I help run the annual 5K charity run."
     },
     {
       role: "Athlete",
       org: "Track & Field (high school)",
       when: "2022 – 2025",
       text: "Competed in 2–3 events per meet across three winter and spring seasons, and recruited 5+ new athletes when the roster was short."
+    },
+    {
+      role: "Competitor",
+      org: "Business Professionals of America",
+      when: "Sep 2023 – Feb 2024",
+      text: "Competed at regionals three times in Payroll Accounting and Banking & Finance, preparing income statements and balance sheets from business scenarios."
     }
   ],
 
@@ -341,8 +382,9 @@ window.SITE = {
   charts: {
     nba: {
       xLabel: "Shot distance (ft)",
-      yLabel: "3P%",
-      line: 0.4, // reference line drawn at 40%
+      yLabel: "Expected points per shot",
+      firstLine: 27, // the team's first idea, shown faded ("too generous" in the final deck)
+      fourLine: 30, // the line the team chose (Data Dive deck, Dec 2026)
       rows: [
         { ft: 22, made: 2990, att: 7101 },
         { ft: 23, made: 5639, att: 13307 },

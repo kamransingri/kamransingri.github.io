@@ -71,3 +71,33 @@ The reference sites (brittanychiang.com, leerob.com, joshwcomeau.com, paco.me, r
 - **Why it's here.** Illini Scheduler lived at `/illini-scheduler/` on this origin until it moved to `illini-scheduler.github.io` (2026-11-29), and GitHub doesn't redirect Pages. This site's `404.html` answers every old path, so a script at its top sends `/illini-scheduler/...` links to the same page at the new address. Every other path still gets this 404 page.
 - **Why not a new `illini-scheduler` repository.** One with that name would end GitHub's redirect from the moved repository (old clones, issue links, the old MCP release link).
 - **Saved data.** Until 2027-06-01 the script also passes what students saved on the old address in the URL fragment, which isn't sent to any server; the new site asks before keeping it. After that date it only redirects. The source is `tools/old-address.js` in the Illini Scheduler repository (its D92).
+
+## Layout: recruiter order (after the Impeccable critique)
+- **Why:** the critique found the proof buried. Projects started about 1,600px down, after tutoring, and class year, GPA and the ask weren't on the first screen.
+- **Hero:** the name is followed by an at-a-glance line (`person.credentials`: Statistics & CS at UIUC · Class of 2029 · James Scholar · GPA 4.0), then the intro, then the ask (`person.seeking`). The ask is led by a short red-pen tick. The old kicker above the name is gone.
+- **Order:** Projects (01) → About (02) → Experience (03, with Leadership & activities as a sub-list) → Education & skills (04) → Contact. The nav dropped Activities, leaving five links.
+- **Education & skills:** on wide screens they sit side by side in one band; on phones they stack.
+- **Sub-headings** ("Other projects", "Leadership & activities") are unnumbered h3s; their items are h4s. "03b" is gone.
+
+## Distill (after the Impeccable critique)
+- **Project filter removed.** Six chips for seven projects added a decision without saving any effort, and "1 of 6 shown" on the Data filter advertised thinness. `tags` stay in `data.js` as metadata if a filter is ever worth bringing back (10+ projects).
+- **NBA code excerpt removed.** The 6-line `nba_four_point_graphs.py` file read as negative evidence next to the EPA analysis and simulation work.
+- **NBA techniques trimmed** to EPA by shot distance, Monte Carlo simulation and pandas. "Module structure" repeated a "What I built" bullet, and "Git with a team" said nothing specific.
+
+## Polish (final pass of the critique fixes)
+- **Tower Defense card** shows the class-structure diagram instead of the sprite row. The sprites (which Kamran likely didn't draw) stay on the write-up page.
+- **Project labels:** no more 01–04 numbers on project cards. A context line (team, dates, "Playable in the browser") shows only where there is one.
+- **Labels above titles are gone** (write-ups and 404). The context sits under the title instead, like the homepage's at-a-glance line.
+- **"Code isn't public yet"** is now "Code available on request." under the tags. The Links section only appears when there are links.
+- **NBA chart:** "3-point %" y-axis label, and 95% confidence-interval bars (normal approximation), also in the tooltip and the numbers table.
+- **Dark mode sprite tray:** still light (the dark sprites vanish on a dark ground), but dimmed to `#c9c3b8` via `--sprite-tray`.
+- **Small finish:** `text-wrap: pretty`/`balance`, themed text selection and scrollbars, tabular numbers in the data table. The project title isn't its own tab stop ("Read the write-up" is).
+
+## Fixes from the second critique (22/32)
+- **Order:** NBA leads the featured projects, then Alien Shooter, Space Tower Defense and Simmer. Connect 4 moved to Other projects but keeps its write-up; write-ups now come from a `page` block, not `featured`.
+- **Simmer** is featured as a text-only card until it has a screenshot and a write-up (Kamran's call).
+- **Chart headline** states the well-sampled trend (24 to 30 ft: 39.7% to 31.0%), not peak-to-trough. The two labeled points match it (`charts.nba.labelFt`).
+- **Write-ups** end with the internship ask plus Resume and Email. Their links sit under the tags, and their nav and footer match the homepage.
+- **Diagram card** picks 1–3 columns by its own width (container query). This fixes overflow at 880–1,100px.
+- **Connect 4 caption** describes pieces as solid grey vs outlined, which is true in both themes.
+- **One layout for dated entries** (Experience matches Activities and Education). Skills are split into Data and Tools. The chart shows a keyboard hint once focused.

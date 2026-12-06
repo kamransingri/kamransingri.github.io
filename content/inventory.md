@@ -3,7 +3,8 @@
 Every fact that could appear on the site, with its source. Anything not in this file should not be on the site.
 
 **Source tags**
-- `[resume-oct]`: `KAMRAN_SINGRI.docx`, last modified 2026-10-22. This is the most recent resume and wins any conflict.
+- `[resume-nov]`: `Freshman Sem1 Resume - Kamran Singri.docx`, last modified 2026-11-23. This is the most recent resume and wins any conflict. Facts it adds or changes are in "Updates from [resume-nov]" at the end of this file.
+- `[resume-oct]`: `KAMRAN_SINGRI.docx`, last modified 2026-10-22.
 - `[resume-aug]`: `Freshman_Resume_-_Kamran_Singri.docx`, last modified 2026-09-01.
 - `[brief]`: the instructions Kamran wrote for this build.
 - `[old-site]`: the earlier version of kamransingri.github.io (commit 5c99b42, 2026-10-08). Kamran committed it. Its project descriptions were written from the project code in an earlier session. That code (`Final Version Projects CSA&CSP`) is not available here, so these items are **second-hand**.
@@ -103,3 +104,56 @@ Every fact that could appear on the site, with its source. Anything not in this 
 - **Track & Field**: no separate entry. It is mentioned once in About ("sports"), and the recruiting line appears as one short line under Activities.
 - Skills chips for Excel/PowerPoint/Slides/Sheets: shown once in Education/Skills text, not as chips.
 - The old site's headline stats ("5 projects built", "60 students led"). They read as padding.
+
+## Updates from [resume-nov]
+| Fact | Note |
+|---|---|
+| Expected graduation **May 2029** | Replaces May 2030 from [resume-oct]. Hero line now says "Class of 2029". |
+| NBA four-point line: Data Science Club, team of 5, Aug 2026 – present; Python, pandas | Replaces "Fall 2026" |
+| NBA: analyzing multi-season shooting data to find where a four-point line should sit and how it would change player performance and style of play | |
+| NBA: Kamran built an EPA-by-shot-distance analysis weighing a shot's point value against its distance, used to pick a candidate line placement that preserves the value of the three-pointer | |
+| NBA: helped define what the Monte Carlo simulation models (a teammate implemented it); validated by backtesting on 2024-25 and 2025-26; helping build the presentation for the club board | |
+| Simmer: Recipe & Nutrition Web App, personal project, TypeScript, Aug 2026 – present | New project |
+| Simmer: close to 1,000 recipes; search and filter by diet, cuisine, allergens, nutrition; pantry feature suggests recipes from what you have | |
+| Simmer: researched and chose a nutrition data source; wrote matching logic for per-serving nutrition, recipe scaling, daily nutrient tracking | |
+| Simmer: planned the roadmap, tested by hand, gathered feedback from 5 classmates; used Claude to speed up development while keeping the code organized and tested | |
+| Kids Against Hunger: monthly events of 50+ volunteers producing nearly 1,000 meals; guides new volunteers using 10+ years of experience; annual 5K (check-in, banners, water station, awards, cleanup) | |
+| Business Professionals of America, Competitor, Sep 2023 – Feb 2024: regionals three times (Payroll Accounting, Banking & Finance); income statements and balance sheets; Wix site with a team of 4 | Kamran asked to add resume items missing from the site (2026-11-25), which reverses the earlier "Cut from the site" decision. Shown as one line under Leadership & activities. |
+| Skills: Python (pandas, NumPy, Matplotlib, Jupyter), Java, TypeScript, JavaScript; Git/GitHub, VS Code, Excel | Java is no longer marked "proficient" |
+| Spanish: bilingual proficiency; State Seal of Biliteracy | Replaces "conversational" |
+| Not on [resume-nov] but kept on the site: Math Tutoring, Track & Field, coursework, Illinois State Scholar seal line, Bus Reliability Tracker mention in About | Kamran asked only to add, not remove |
+
+## From the project repos (read 2026-11-25)
+**NBA four-point line** · [repo:team-Starting-Five-Minus-One] (public)
+| Fact | Note |
+|---|---|
+| Kamran's commit 2026-11-09 "Added Expected Points Graph for 3pt and 4pt" (in `nba_four_point_datasets.ipynb`): expected points per shot = make rate × point value by distance, 22–35 ft; worth 4 past a proposed line at 27 ft; average three marked; chart title "Most deep shots worth 4 would beat an average 3" | The site's chart redraws this from `charts.nba.rows` (distances with 300+ attempts). Average three over 22–33 ft is 1.15 (1.15 over 22–35 too). As a 4, 6 of 7 distances from 27 to 33 ft beat it; 31 ft (1.14) doesn't. |
+| Kamran's commit 2026-11-25 "Added k-means model that cluster shooter types and show 4-point effect on each": `kmeans_results.png`, `kmeans_shooter_types.csv` (250 player-seasons, 2021-22 to 2025-26; types: Corner / catch-and-shoot 103, Volume above-the-break 95, Deep-range creators 52) | Extra PPG from 30+ ft makes, read off the committed chart: about 0.2 for deep-range creators, under 0.05 for the others. **The committed notebook `nba_four_point_kmeans_model.ipynb` is empty (0 bytes).** |
+| Kamran's commit 2026-10-30 "File organization and naming" | Already on the site; no longer listed as a separate bullet |
+| Teammates' work: Monte Carlo + backtesting (mallinitin14), helps/hurts analysis and graphs (jivrajw14), efficiency graph (tanishdundi25) | Not claimed as Kamran's |
+
+**Simmer** · [repo:Project-Fall2026-kamransingri-302314100] (private, CS 124 org), README and package.json
+| Fact | Note |
+|---|---|
+| "Built for a CS 124 independent project" | Resume says "Personal Project". The site says "Independent project for CS 124"; Kamran confirmed the repo wording (2026-11-25). |
+| Live at https://mise-recipe-box.netlify.app (public, returns 200) | Linked as "Try it live"; the repo itself isn't linked because it's private |
+| Recipes: TheMealDB (~790) + Wikibooks Cookbook (3,492 in `public/wikibooks.json`) ≈ 4,300 | Resume says "close to 1,000"; Kamran confirmed the repo count (2026-11-25) |
+| Nutrition from USDA food data (`public/foods.json`); matcher prefers leaving an ingredient blank to guessing | |
+| Diets and nine allergens checked per ingredient; never claims allergen-free | |
+| Pantry with amounts, cook mode with timers, meal calendar, shopping list, daily log against goals, installable PWA with a service worker | |
+| TypeScript, Vite, Vitest, happy-dom, Biome; 59 test files, 104 non-test source files; 69 commits, 2026-10-06 to 2026-11-24 | |
+
+## Final results: Data Dive (Dec 2026)
+Sources: [deck] "Data Dive - NBA 4PT Line" (Google Slides, owned by Kamran, view-only link), [repo:team-Starting-Five-Minus-One], and Kamran (2026-12-06).
+| Fact | Source / note |
+|---|---|
+| Placed top 5 at the Data Dive, presenting to industry professionals; the Data Dive is the showcase of Illinois' largest data science club | Kamran. Shown on the NBA card badge ("Top 5 · Data Dive") and under Leadership & activities. |
+| Team of 4: Nitin Malli, Tanish Dundi, Kamran Singri, Jivraj Wadhwa | [deck] title slide; Kamran chose "team of 4" (resume said 5) |
+| Research question: where should a 4-point line go, and which types of shooters would it reward? | [deck] slide 5 |
+| Data: NBA.com, 2021-22 to 2025-26 regular seasons, end-of-quarter heaves removed (they go in ~10%) | [deck] slide 7 notes; Kamran's commit 2026-11-30 "Implemented heaves for all the models and graphs" |
+| A 27-ft line turns 22.5% of threes into fours; a 4 at 27–29 ft is worth ~1.44–1.46 vs 1.15 for an average 3, so 27 ft is "too generous" | [deck] slides 9–10 (slide 10 presented by Kamran) |
+| Past 30 ft a 4 is close to an average 3 (~1.24 at 30 ft, 1.14 at 31 ft); ~3.7% of threes come from there; the team chose 30 ft | [deck] slide 11 (Kamran) |
+| k-means: 250 player-seasons, 5 standardized features (corner share, 28–29 ft share, 30+ ft share, standard 3P%, 3PA per game), 3 clusters by silhouette + interpretability (silhouette ~0.23); deep creators ~0.22 PPG vs ~0.04 and ~0.02 | [deck] slides 14–15 (15 by Kamran); `kmeans_results.png`, notebook now committed (91 KB) |
+| Combined k-means + Monte Carlo: 0–30% of 28–29 ft shots moved back; deep creators +0.22 → +0.29 PPG (+33%), others ≤ 0.07; 90% ranges don't overlap; 10,000 simulated seasons | [deck] slide 20 (Kamran); `four_point_by_type.csv`/`.png`; Kamran's commits 2026-11-25/26 |
+| Monte Carlo simulation and backtest built by teammates | [repo] commits by mallinitin14; [deck] slides 18–19 (Nitin) |
+| Left out on Kamran's instruction: the shot heatmap and the 4-point threat ratings (added to the repo late, not in the presentation) | Kamran, 2026-12-06 |

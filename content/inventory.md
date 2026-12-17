@@ -168,3 +168,16 @@ Sources: [deck] "Data Dive - NBA 4PT Line" (Google Slides, owned by Kamran, view
 | BPA: Sep 2023 – Feb 2025; regionals across two school years (Fundamental Accounting and a website design project, then Payroll Accounting and Banking & Finance) | Was Sep 2023 – Feb 2024, three times |
 | Skills add scikit-learn | |
 | Removed at Kamran's request: the resume PDF, a side project Kamran is no longer building, Track & Field | Math Tutoring kept on the site although the resume dropped it |
+
+## LinkedIn cross-check (2026-12-17)
+
+Source [linkedin-dec17]: Kamran's LinkedIn profile, read while signed in on 2026-12-17. Kamran chose LinkedIn or the site where they disagreed.
+
+| Fact | Source |
+| --- | --- |
+| Peer Math Tutor, James B. Conant High School, Aug – Dec 2025; grades 9–12, Geometry to Calculus II and Statistics; 5–10 students per hour-long session, twice a week | [linkedin-dec17]; Kamran picked the LinkedIn version |
+| Mentoring group is named "CompSci Kids" | [linkedin-dec17]; Kamran confirmed |
+| Illinois Data Science Club: Member, Aug 2026 – present | [linkedin-dec17] |
+| UIUC courses: CS 124 Introduction to Computer Science I, STAT 107 Data Science Discovery, MATH 257 Linear Algebra with Computational Applications | [linkedin-dec17] |
+| Looking for internship and research opportunities in data science, AI or software engineering (site adds Summer 2027) | [linkedin-dec17]; Kamran chose to match |
+| BPA: site keeps Sep 2023 – Feb 2025 and both years' events | Kamran said the site is right; LinkedIn shows Sep 2023 – Feb 2024 |

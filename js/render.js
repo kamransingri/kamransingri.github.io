@@ -42,6 +42,12 @@
   function intro(S) {
     var p = S.person;
     return (
+      '<div class="intro-grid">' +
+      (p.photo
+        ? '<img class="headshot" src="' + esc(p.photo.src) + '" srcset="' + esc(p.photo.small) + " 320w, " + esc(p.photo.src) + ' 640w"' +
+          ' sizes="(min-width: 640px) 15rem, 6rem" width="640" height="800" alt="' + esc(p.photo.alt) + '" fetchpriority="high">'
+        : "") +
+      '<div class="intro-text">' +
       '<h1 id="intro-title">' + esc(p.name) + "</h1>" +
       (p.credentials && p.credentials.length
         ? '<ul class="creds mono" aria-label="At a glance">' +
@@ -54,7 +60,8 @@
       '<li><a class="btn btn-primary" href="mailto:' + esc(p.email) + '">Email</a></li>' +
       '<li><a class="btn" href="' + esc(p.linkedin) + '" rel="noopener">LinkedIn</a></li>' +
       '<li><a class="btn" href="' + esc(p.github) + '" rel="noopener">GitHub</a></li>' +
-      "</ul>"
+      "</ul>" +
+      "</div></div>"
     );
   }
 

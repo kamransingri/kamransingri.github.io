@@ -197,6 +197,17 @@ h1, h2, h3, h4 { text-wrap: balance; }
   content: ""; display: inline-block; width: 1.25rem; height: 2px; margin-right: 0.6rem;
   background: var(--accent); vertical-align: 0.3em;
 }
+/* Headshot: beside the intro on wider screens, a small portrait above the name on phones */
+.intro-grid { display: grid; grid-template-areas: "photo" "text"; gap: 1.25rem; }
+.intro-text { grid-area: text; min-width: 0; }
+.headshot {
+  grid-area: photo; width: 6rem; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 4px; background: var(--surface);
+}
+@media (min-width: 640px) {
+  .intro-grid { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text photo"; gap: 3rem; align-items: start; }
+  .headshot { width: clamp(11rem, 22vw, 15rem); margin-top: 0.5rem; }
+}
 .link-row { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
 .link-row.plain { gap: 1.25rem; margin-top: 1rem; font-family: var(--mono); font-size: 0.875rem; }
 
@@ -458,7 +469,7 @@ details.more li { margin-bottom: 0.35rem; }
   @page { margin: 1.6cm 1.8cm; }
   html { scroll-padding-top: 0; }
   body { font-size: 10.5pt; line-height: 1.45; background: #fff; color: #000; }
-  .site-nav, .skip, .theme-toggle, .copy, .copied, .data-table, .project-visual,
+  .site-nav, .skip, .theme-toggle, .copy, .copied, .data-table, .project-visual, .headshot,
   .project-links, .site-footer p:last-child, .link-row.plain, details.more summary { display: none !important; }
   .intro { padding: 0 0 0.5cm; }
   .intro h1 { font-size: 26pt; margin-bottom: 0.2cm; }

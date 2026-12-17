@@ -15,7 +15,7 @@ window.SITE = {
     intro:
       "I'm a first-year drawn to data science. This fall I worked out where an NBA four-point line should go with my Data Science Club team, and I'm building Simmer, a recipe and nutrition web app. Before that, I built games and simulations in Java.",
     // The ask, shown in the hero under the intro.
-    seeking: "Looking for Summer 2027 data science and software engineering internships.",
+    seeking: "Looking for Summer 2027 internships and research in data science, AI or software engineering.",
     // Headshot (same photo as LinkedIn), cropped 4:5. Two sizes so phones load the small one.
     photo: {
       src: "assets/img/headshot-640.webp",
@@ -31,27 +31,27 @@ window.SITE = {
 
   about: [
     "I study Statistics & Computer Science at UIUC in the James Scholar Honors Program. A lot of what I've built so far is in Java: games and simulations with a lot of moving objects. Lately I've been pulling toward data, and both of my projects this fall lean on it: the NBA analysis, and the nutrition matching behind Simmer, which I'm writing in TypeScript.",
-    "Before college I mentored elementary schoolers through Computer Science Kids, and tutored high school students in math. I've also packed meals with Kids Against Hunger since 2016. Away from the keyboard, most of my free time goes to sports, music, the gym and cooking."
+    "Before college I mentored elementary schoolers through CompSci Kids, and tutored high school students in math. I've also packed meals with Kids Against Hunger since 2016. Away from the keyboard, most of my free time goes to sports, music, the gym and cooking."
   ],
 
   // Newest first (by end date).
   experience: [
     {
-      role: "Tutor",
-      org: "Math Tutoring",
+      role: "Peer Math Tutor",
+      org: "James B. Conant High School",
       place: "Hoffman Estates, IL",
-      start: "Sep 2025",
-      end: "Jan 2026",
+      start: "Aug 2025",
+      end: "Dec 2025",
       summary:
-        "Tutored high school students twice a week in everything from geometry to calculus.",
+        "Tutored students in grades 9–12 twice a week, in everything from Geometry to Calculus II and Statistics, helping them prepare for upcoming exams.",
       details: [
-        "Worked one on one with 5+ students a session, using visual demonstrations and worked examples.",
+        "Gave one-on-one help to 5–10 students in each hour-long session, using visual demonstrations and worked examples.",
         "Worked with the other tutors on different ways to explain a topic when a student was stuck."
       ]
     },
     {
       role: "Mentor",
-      org: "Computer Science Kids",
+      org: "CompSci Kids",
       place: "Hoffman Estates, IL",
       start: "Sep 2023",
       end: "Dec 2025",
@@ -77,7 +77,7 @@ window.SITE = {
         "Where should an NBA four-point line go, and which shooters would it reward? Our Data Science Club team of four answered 30 feet, where a small group of deep-range shooters gets most of the benefit. We placed top 5 at the club's Data Dive, presenting to its executive board and industry professionals.",
       tags: ["Python", "Data"],
       stack: ["Python", "pandas", "scikit-learn", "Monte Carlo"],
-      context: "UIUC Data Science Club · team of 4 · Aug – Dec 2026",
+      context: "Illinois Data Science Club · team of 4 · Aug – Dec 2026",
       links: [
         { label: "Team repo", href: "https://github.com/UIUC-DSC/team-Starting-Five-Minus-One" },
         // Kamran owns the deck; "anyone with the link" is view-only (checked 2026-12-06).
@@ -329,7 +329,7 @@ window.SITE = {
       when: "Expected May 2029",
       lines: [
         "James Scholar Honors Program · GPA 4.0 / 4.0",
-        "Coursework: Programming in Java, Data Analysis & Visualization, Calculus sequence"
+        "Coursework: CS 124 Introduction to Computer Science I · STAT 107 Data Science Discovery · MATH 257 Linear Algebra with Computational Applications"
       ]
     },
     {
@@ -352,10 +352,10 @@ window.SITE = {
 
   activities: [
     {
-      role: "Project team member",
-      org: "Data Science Club, UIUC",
-      when: "Aug – Dec 2026",
-      text: "Team of four that worked out where an NBA four-point line should go. We placed top 5 at the Data Dive, where the largest data science club on campus presents its projects to its executive board and industry professionals."
+      role: "Member",
+      org: "Illinois Data Science Club",
+      when: "Aug 2026 – present",
+      text: "Our team of four worked out where an NBA four-point line should go. We placed top 5 at the Data Dive, where the largest data science club on campus presents its projects to its executive board and industry professionals."
     },
     {
       role: "Volunteer",
@@ -374,7 +374,7 @@ window.SITE = {
   contact: {
     heading: "Get in touch",
     text:
-      "I'm looking for Summer 2027 data science and software engineering internships, and I'm always up for talking about club projects. Email is the fastest way to reach me."
+      "I'm looking for Summer 2027 internships and research in data science, AI or software engineering, and I'm always up for talking about club projects. Email is the fastest way to reach me."
   },
 
   /* Real data behind the NBA chart, aggregated from the team's committed CSV

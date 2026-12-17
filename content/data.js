@@ -16,6 +16,12 @@ window.SITE = {
       "I'm a first-year drawn to data science. This fall I worked out where an NBA four-point line should go with my Data Science Club team, and I'm building Simmer, a recipe and nutrition web app. Before that, I built games and simulations in Java.",
     // The ask, shown in the hero under the intro.
     seeking: "Looking for data science and software engineering internships.",
+    // Headshot (same photo as LinkedIn), cropped 4:5. Two sizes so phones load the small one.
+    photo: {
+      src: "assets/img/headshot-640.webp",
+      small: "assets/img/headshot-320.webp",
+      alt: "Headshot of Kamran Singri"
+    },
     email: "kamransingri@gmail.com",
     github: "https://github.com/kamransingri",
     linkedin: "https://www.linkedin.com/in/kamran-singri/",

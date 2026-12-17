@@ -104,3 +104,9 @@ The reference sites (brittanychiang.com, leerob.com, joshwcomeau.com, paco.me, r
 - **No resume PDF.** It changes too often to keep current here, so the file and every Resume button are gone; Email is the main button.
 - **NBA project is finished:** "Top 5 · Data Dive" replaces "In progress" everywhere.
 - **Checked against the Dec 16 resume:** new LinkedIn URL, CS Kids (up to 30 students; the final-session activity), BPA dates and events, scikit-learn. Track & Field is off the site; Math Tutoring stays.
+
+## Headshot (December 2026)
+
+- Added Kamran's LinkedIn headshot to the hero. Most student portfolios we compared show a photo, and it matches his LinkedIn, so recruiters recognize him across both.
+- Desktop and tablet: beside the intro, 11–15rem wide. Phones: a small 6rem portrait above the name, so it costs little height before the projects.
+- Two WebP sizes (320 and 640 px wide, 8 KB and 22 KB). Hidden in print.

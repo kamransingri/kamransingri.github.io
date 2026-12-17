@@ -18,15 +18,14 @@ window.SITE = {
     seeking: "Looking for data science and software engineering internships.",
     email: "kamransingri@gmail.com",
     github: "https://github.com/kamransingri",
-    linkedin: "https://www.linkedin.com/in/kamran-singri-745344428/",
-    resume: "assets/resume.pdf",
+    linkedin: "https://www.linkedin.com/in/kamran-singri/",
     siteUrl: "https://kamransingri.github.io/",
     location: ""
   },
 
   about: [
-    "I study Statistics & Computer Science at UIUC in the James Scholar Honors Program. A lot of what I've built so far is in Java: games and simulations with a lot of moving objects. Lately I've been pulling toward data, and both of my projects this fall lean on it: the NBA analysis, and the nutrition matching behind Simmer, which I'm writing in TypeScript. I've also started a project tracking how reliable Champaign's buses actually are.",
-    "Before college I mentored elementary schoolers through Computer Science Kids, tutored high school students in math, and ran track. I've also packed meals with Kids Against Hunger since 2016. Away from the keyboard, most of my free time goes to sports, music, the gym and cooking."
+    "I study Statistics & Computer Science at UIUC in the James Scholar Honors Program. A lot of what I've built so far is in Java: games and simulations with a lot of moving objects. Lately I've been pulling toward data, and both of my projects this fall lean on it: the NBA analysis, and the nutrition matching behind Simmer, which I'm writing in TypeScript.",
+    "Before college I mentored elementary schoolers through Computer Science Kids, and tutored high school students in math. I've also packed meals with Kids Against Hunger since 2016. Away from the keyboard, most of my free time goes to sports, music, the gym and cooking."
   ],
 
   // Newest first (by end date).
@@ -51,10 +50,10 @@ window.SITE = {
       start: "Sep 2023",
       end: "Dec 2025",
       summary:
-        "Taught intro computer science to classes of 15+ elementary school students.",
+        "Introduced classes of 15+ elementary students to computer science through hands-on activities built to keep them engaged and curious.",
       details: [
-        "Turned abstract programming ideas into lessons that made sense to elementary schoolers.",
-        "Ran large-group activities for up to 60 students per session.",
+        "Led combined large-group activities for up to 30 students, answering questions and settling conflicts.",
+        "Designed and ran a final-session activity table where students programmed their parents to complete a task.",
         "Designed and ran hands-on activities with a team of other mentors to reinforce core CS concepts."
       ]
     }
@@ -69,9 +68,9 @@ window.SITE = {
       featured: true,
       status: "Top 5 · Data Dive",
       summary:
-        "Where should an NBA four-point line go, and which shooters would it reward? Our Data Science Club team of four answered 30 feet, where a small group of deep-range shooters gets most of the benefit. We placed top 5 at the club's Data Dive, presenting to industry professionals.",
+        "Where should an NBA four-point line go, and which shooters would it reward? Our Data Science Club team of four answered 30 feet, where a small group of deep-range shooters gets most of the benefit. We placed top 5 at the club's Data Dive, presenting to its executive board and industry professionals.",
       tags: ["Python", "Data"],
-      stack: ["Python", "pandas", "k-means", "Monte Carlo"],
+      stack: ["Python", "pandas", "scikit-learn", "Monte Carlo"],
       context: "UIUC Data Science Club · team of 4 · Aug – Dec 2026",
       links: [
         { label: "Team repo", href: "https://github.com/UIUC-DSC/team-Starting-Five-Minus-One" },
@@ -91,11 +90,11 @@ window.SITE = {
           "Where should a four-point line go, and which types of shooters would it reward? Steph Curry and Damian Lillard pushing the limits of long-range shooting got our team curious, and the NBA has considered a four-point line before.",
         built: [
           "I built the expected-points analysis that picked the line. A 27-ft line would turn 22.5% of all threes into fours, each worth about 1.45 points against 1.15 for an average three, so it would hand out points on shots players already take. Past 30 ft a 4 is close to an average three and only about 3.7% of threes come from there, so we chose 30 ft. The chart above redraws it.",
-          "I built the k-means model that sorts 250 player-seasons into three shooter types, using five standardized features: where a player's threes come from, his accuracy, and his volume. Deep-range creators would gain about 0.22 extra points per game; volume above-the-break and corner shooters about 0.04 and 0.02.",
+          "I built the k-means model (scikit-learn) that sorts 250 player-seasons into three shooter types, using five standardized features: where a player's threes come from, his accuracy, and his volume. Deep-range creators would gain about 0.22 extra points per game; volume above-the-break and corner shooters about 0.04 and 0.02.",
           "I combined the k-means types with the team's Monte Carlo simulation to see what happens when players move back. As 0% to 30% of their 28–29 ft shots move past the line, deep-range creators go from +0.22 to +0.29 points per game (up 33%), while the other types stay at or below +0.07. The 90% ranges never overlap, so the gap isn't noise.",
           "I removed end-of-quarter heaves from every model and graph. They go in only about 10% of the time and made deep shooting look much worse than it is.",
           "Teammates built the Monte Carlo simulation (10,000 simulated seasons per player-season) and backtested it on 2024-25 and 2025-26; I helped define what it would model.",
-          "We presented at the club's Data Dive to a panel of industry professionals and placed top 5."
+          "We presented at the Data Dive, the showcase of the largest data science club on campus, to its executive board and industry professionals, and placed top 5."
         ],
         extras: [
           {
@@ -120,6 +119,24 @@ window.SITE = {
           "Our first answer was wrong in an instructive way: 27 ft looked reasonable until expected points showed it would give away points on ordinary long threes. I also learned to say how sure we are. The 90% ranges are what let us claim the gap between shooter types is real, and we said plainly where the data is thin: most corner and volume shooters have few deep attempts, so their gains are estimates.",
         note: ""
       }
+    },
+    {
+      slug: "simmer",
+      title: "Simmer",
+      featured: true,
+      status: "In progress",
+      summary:
+        "A recipe and nutrition web app with about 4,300 recipes from two free collections. Search by diet, cuisine, allergens and macros, find what you can cook from your pantry, cook step by step with timers, and log meals against daily goals. It installs on a phone and keeps working on a weak signal.",
+      details:
+        "I chose USDA food data for nutrition and wrote the matching behind it: each ingredient is matched to a food, and the matcher leaves an ingredient blank rather than guess. Diets and nine allergens are checked ingredient by ingredient, and the app never claims a recipe is allergen-free. 59 test files back it, including click-through tests that drive the whole app in a simulated browser. I plan the roadmap from feedback from 5 classmates, and I use Claude to speed up development while keeping the code organized and tested.",
+      tags: ["TypeScript"],
+      stack: ["TypeScript", "Vite", "Vitest"],
+      context: "Personal project · Aug 2026 – present",
+      links: [
+        { label: "Try it live", href: "https://mise-recipe-box.netlify.app" },
+        { label: "Code", href: "https://github.com/kamransingri/Simmer" }
+      ]
+      // No write-up page or visual yet: it shows as a text-only featured card.
     },
     {
       slug: "alien-shooter",
@@ -241,22 +258,6 @@ window.SITE = {
       }
     },
     {
-      slug: "simmer",
-      title: "Simmer",
-      featured: true,
-      status: "In progress",
-      summary:
-        "A recipe and nutrition web app with about 4,300 recipes from two free collections. Search by diet, cuisine, allergens and macros, find what you can cook from your pantry, cook step by step with timers, and log meals against daily goals. It installs on a phone and keeps working on a weak signal.",
-      details:
-        "I chose USDA food data for nutrition and wrote the matching behind it: each ingredient is matched to a food, and the matcher leaves an ingredient blank rather than guess. Diets and nine allergens are checked ingredient by ingredient, and the app never claims a recipe is allergen-free. 59 test files back it, including click-through tests that drive the whole app in a simulated browser. I plan the roadmap from feedback from 5 classmates, and I use Claude to speed up development while keeping the code organized and tested.",
-      tags: ["TypeScript"],
-      stack: ["TypeScript", "Vite", "Vitest"],
-      context: "Independent project for CS 124 · Aug 2026 – present",
-      // The repo is private, so the site links the live app, not the code.
-      links: [{ label: "Try it live", href: "https://mise-recipe-box.netlify.app" }]
-      // No write-up page or visual yet: it shows as a text-only featured card.
-    },
-    {
       slug: "connect-4-variant",
       title: "Connect 4: Custom Variant",
       featured: false,
@@ -338,7 +339,7 @@ window.SITE = {
 
   skills: [
     ["Languages", "Python, Java, TypeScript, JavaScript"],
-    ["Data", "pandas, NumPy, Matplotlib, Jupyter, Excel, Google Sheets"],
+    ["Data", "pandas, NumPy, Matplotlib, scikit-learn, Jupyter, Excel, Google Sheets"],
     ["Tools", "Git & GitHub, VS Code, JavaFX, HTML/CSS, Vite, Vitest, pytest"],
     ["Spoken", "English, Spanish (bilingual proficiency; State Seal of Biliteracy)"]
   ],
@@ -348,7 +349,7 @@ window.SITE = {
       role: "Project team member",
       org: "Data Science Club, UIUC",
       when: "Aug – Dec 2026",
-      text: "Team of four that worked out where an NBA four-point line should go. We placed top 5 at the Data Dive, where Illinois' largest data science club presents its projects to industry professionals."
+      text: "Team of four that worked out where an NBA four-point line should go. We placed top 5 at the Data Dive, where the largest data science club on campus presents its projects to its executive board and industry professionals."
     },
     {
       role: "Volunteer",
@@ -357,16 +358,10 @@ window.SITE = {
       text: "Monthly meal-packing events of 50+ volunteers that produce nearly 1,000 meals. After 10+ years, I guide new volunteers into roles, and I help run the annual 5K charity run."
     },
     {
-      role: "Athlete",
-      org: "Track & Field (high school)",
-      when: "2022 – 2025",
-      text: "Competed in 2–3 events per meet across three winter and spring seasons, and recruited 5+ new athletes when the roster was short."
-    },
-    {
       role: "Competitor",
       org: "Business Professionals of America",
-      when: "Sep 2023 – Feb 2024",
-      text: "Competed at regionals three times in Payroll Accounting and Banking & Finance, preparing income statements and balance sheets from business scenarios."
+      when: "Sep 2023 – Feb 2025",
+      text: "Competed at regionals across two school years: Fundamental Accounting and a website design project, then Payroll Accounting and Banking & Finance. Prepared income statements and balance sheets from real-world business scenarios."
     }
   ],
 

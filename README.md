@@ -40,7 +40,6 @@ node tools/prerender.mjs
 If you skip this, the site still shows your new text to everyone with JavaScript on, which is nearly everyone.
 
 ### Other files you might touch
-- `assets/resume.pdf`: replace it with your latest resume (keep the file name).
 - `assets/img/`: screenshots and sprites. Use `.webp`, at most about 1200 px wide.
 - `assets/og.png`: the link-preview image. It's generated from `tools/og.html`; re-create it with any screenshot tool at 1200×630.
 - `css/style.css`: colors and fonts are tokens at the top (`--accent`, `--bg`, …). The dark theme is set up in two places, a `prefers-color-scheme` block and a `[data-theme="dark"]` block, so change both.
@@ -92,7 +91,7 @@ content/projects-ranking.md how projects were scored and chosen
 js/render.js                turns data.js into HTML (shared by the browser and the prerender script)
 js/main.js                  renders the page and runs the small interactions
 css/style.css               all styles (tokens at the top)
-assets/                     fonts, images, resume PDF, OG image
+assets/                     fonts, images, OG image
 demos/alien-shooter/        the playable game
 tools/                      prerender script, project page template, OG image template
 404.html                    "page not found" page

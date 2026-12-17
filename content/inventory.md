@@ -161,6 +161,7 @@ Sources: [deck] "Data Dive - NBA 4PT Line" (Google Slides, owned by Kamran, view
 |---|---|
 | LinkedIn: https://www.linkedin.com/in/kamran-singri/ | Replaces kamran-singri-745344428 |
 | Simmer: Personal Project; public code at https://github.com/kamransingri/Simmer (created 2026-12-15); 4,000+ recipes | Site label "Personal project"; Kamran kept the site's "wrote the matching" wording although the README says Claude Code wrote the code |
+| Space Tower Defense code is public at https://github.com/kamransingri/space-tower-defense; Civ Tycoon code is public at https://github.com/kamransingri/city-simulation-tycoon (both created 2026-11-05, Java + JavaFX, Maven) | [repo] GitHub API, checked 2026-12-17; Kamran asked to link them |
 | NBA: team of 4, Aug–Dec 2026; scikit-learn K-means; top 5 at the Illinois Data Science Club (largest on campus) Data Dive, presenting to its executive board and industry professionals | |
 | CS Kids: up to 30 students in combined large-group activities (was 60); final-session activity where students programmed their parents to complete a task | Newest resume wins |
 | BPA: Sep 2023 – Feb 2025; regionals across two school years (Fundamental Accounting and a website design project, then Payroll Accounting and Banking & Finance) | Was Sep 2023 – Feb 2024, three times |

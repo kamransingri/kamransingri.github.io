@@ -15,7 +15,7 @@ window.SITE = {
     intro:
       "I'm a first-year drawn to data science. This fall I worked out where an NBA four-point line should go with my Data Science Club team, and I'm building Simmer, a recipe and nutrition web app. Before that, I built games and simulations in Java.",
     // The ask, shown in the hero under the intro.
-    seeking: "Looking for data science and software engineering internships.",
+    seeking: "Looking for Summer 2027 data science and software engineering internships.",
     // Headshot (same photo as LinkedIn), cropped 4:5. Two sizes so phones load the small one.
     photo: {
       src: "assets/img/headshot-640.webp",
@@ -374,7 +374,7 @@ window.SITE = {
   contact: {
     heading: "Get in touch",
     text:
-      "I'm looking for data science and software engineering internships, and I'm always up for talking about club projects. Email is the fastest way to reach me."
+      "I'm looking for Summer 2027 data science and software engineering internships, and I'm always up for talking about club projects. Email is the fastest way to reach me."
   },
 
   /* Real data behind the NBA chart, aggregated from the team's committed CSV

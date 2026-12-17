@@ -202,7 +202,7 @@ window.SITE = {
         "A lane-based tower defense game in Java. Robot defenders hold off waves of alien invaders.",
       tags: ["Java", "Games"],
       stack: ["Java", "JavaFX", "Object-oriented design"],
-      links: [],
+      links: [{ label: "Code", href: "https://github.com/kamransingri/space-tower-defense" }],
       // The class structure shows the engineering; the sprites live on the write-up page.
       visual: {
         type: "diagram",
@@ -254,7 +254,7 @@ window.SITE = {
         ],
         learned:
           "This project was a real workout in object-oriented design. With six unit types, an economy and a wave system all running in one loop, the class hierarchies are what keep the game manageable.",
-        note: "Code available on request."
+        note: ""
       }
     },
     {
@@ -300,7 +300,7 @@ window.SITE = {
         "Building and Person class hierarchies, a nearest-resource search that expands outward square by square, and repair crews sent to broken buildings.",
       tags: ["Java", "Games"],
       stack: ["Java", "JavaFX"],
-      links: []
+      links: [{ label: "Code", href: "https://github.com/kamransingri/city-simulation-tycoon" }]
     },
     {
       slug: "sports-team-sim",

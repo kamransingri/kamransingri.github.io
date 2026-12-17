@@ -327,7 +327,7 @@
           "<p>" + inline(p.summary) + "</p>" +
           (p.details ? '<p class="muted">' + inline(p.details) + "</p>" : "") +
           tagList(p) +
-          linkList(p.page ? [{ label: "Read the write-up", href: "projects/" + p.slug + ".html" }] : []) +
+          linkList((p.page ? [{ label: "Read the write-up", href: "projects/" + p.slug + ".html" }] : []).concat(p.links || [])) +
           "</li>"
         );
       }).join("") + "</ul>";

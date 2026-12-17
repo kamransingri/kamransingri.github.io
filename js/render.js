@@ -50,10 +50,10 @@
       '<p class="lede">' + inline(p.intro) + "</p>" +
       (p.seeking ? '<p class="seeking">' + inline(p.seeking) + "</p>" : "") +
       '<ul class="link-row" aria-label="Links">' +
-      '<li><a class="btn btn-primary" href="' + esc(p.resume) + '">Resume <span class="mono small">PDF</span></a></li>' +
-      '<li><a class="btn" href="' + esc(p.github) + '" rel="noopener">GitHub</a></li>' +
+      // No resume PDF on the site: it changes too often to keep a current copy here.
+      '<li><a class="btn btn-primary" href="mailto:' + esc(p.email) + '">Email</a></li>' +
       '<li><a class="btn" href="' + esc(p.linkedin) + '" rel="noopener">LinkedIn</a></li>' +
-      '<li><a class="btn" href="mailto:' + esc(p.email) + '">Email</a></li>' +
+      '<li><a class="btn" href="' + esc(p.github) + '" rel="noopener">GitHub</a></li>' +
       "</ul>"
     );
   }
@@ -378,7 +378,6 @@
       '<ul class="link-row plain">' +
       '<li><a href="' + esc(p.github) + '" rel="noopener">GitHub</a></li>' +
       '<li><a href="' + esc(p.linkedin) + '" rel="noopener">LinkedIn</a></li>' +
-      '<li><a href="' + esc(p.resume) + '">Resume (PDF)</a></li>' +
       "</ul>"
     );
   }
@@ -451,8 +450,8 @@
       '<aside class="page-cta" aria-label="Contact">' +
       (S.person.seeking ? '<p class="seeking">' + inline(S.person.seeking) + "</p>" : "") +
       '<ul class="link-row">' +
-      '<li><a class="btn btn-primary" href="' + esc(url(S.person.resume, "../")) + '">Resume <span class="mono small">PDF</span></a></li>' +
-      '<li><a class="btn" href="mailto:' + esc(S.person.email) + '">Email</a></li>' +
+      '<li><a class="btn btn-primary" href="mailto:' + esc(S.person.email) + '">Email</a></li>' +
+      '<li><a class="btn" href="' + esc(S.person.linkedin) + '" rel="noopener">LinkedIn</a></li>' +
       "</ul></aside>" +
       '<nav class="next" aria-label="Next project"><a href="' + next.slug + '.html"><span class="mono small">Next project</span> <span>' + esc(next.title) + ' <span aria-hidden="true">→</span></span></a></nav>'
     );

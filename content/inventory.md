@@ -49,7 +49,6 @@ Every fact that could appear on the site, with its source. Anything not in this 
 | pandas (used in the Data Science Club project) | [repo:team-Starting-Five-Minus-One] |
 | JavaFX, HTML5 Canvas | [old-site] (from project code) |
 | Maven, IntelliJ IDEA. **Not used**: no surviving source. | [old-site] only |
-| pytest, ruff, GitHub Actions CI, pre-commit | [repo:transit-bus-delay] |
 
 ## Experience / leadership (high school)
 ### Computer Science Kids, Mentor (Hoffman Estates, IL), Sep 2023 – Dec 2025 [resume-oct]
@@ -95,7 +94,6 @@ Every fact that could appear on the site, with its source. Anything not in this 
 | Alien Shooter (JavaScript, Canvas, jQuery) | [repo: kamransingri.github.io/demos/alien-shooter] (code available) |
 | Civ Tycoon (Java/JavaFX) | [old-site] |
 | Sports Team Sim (Python, PrettyTable) | [old-site] |
-| Bus Reliability Tracker (Python, CUMTD GTFS-Realtime). Skeleton only; phase 1 of 5. | [repo:transit-bus-delay] |
 | Battle Game, Nerdle Clone, Word Search. Removed from the old site at Kamran's request; kept off. | [old-site CLAUDE.md] |
 | API_Autopilot. **Excluded**: no commits by Kamran (141 commits by Ishaan and Ayush Kansal). | [repo] |
 
@@ -121,7 +119,7 @@ Every fact that could appear on the site, with its source. Anything not in this 
 | Business Professionals of America, Competitor, Sep 2023 – Feb 2024: regionals three times (Payroll Accounting, Banking & Finance); income statements and balance sheets; Wix site with a team of 4 | Kamran asked to add resume items missing from the site (2026-11-25), which reverses the earlier "Cut from the site" decision. Shown as one line under Leadership & activities. |
 | Skills: Python (pandas, NumPy, Matplotlib, Jupyter), Java, TypeScript, JavaScript; Git/GitHub, VS Code, Excel | Java is no longer marked "proficient" |
 | Spanish: bilingual proficiency; State Seal of Biliteracy | Replaces "conversational" |
-| Not on [resume-nov] but kept on the site: Math Tutoring, Track & Field, coursework, Illinois State Scholar seal line, Bus Reliability Tracker mention in About | Kamran asked only to add, not remove |
+| Not on [resume-nov] but kept on the site: Math Tutoring, Track & Field, coursework, Illinois State Scholar seal line | Kamran asked only to add, not remove |
 
 ## From the project repos (read 2026-11-25)
 **NBA four-point line** · [repo:team-Starting-Five-Minus-One] (public)
@@ -157,3 +155,14 @@ Sources: [deck] "Data Dive - NBA 4PT Line" (Google Slides, owned by Kamran, view
 | Combined k-means + Monte Carlo: 0–30% of 28–29 ft shots moved back; deep creators +0.22 → +0.29 PPG (+33%), others ≤ 0.07; 90% ranges don't overlap; 10,000 simulated seasons | [deck] slide 20 (Kamran); `four_point_by_type.csv`/`.png`; Kamran's commits 2026-11-25/26 |
 | Monte Carlo simulation and backtest built by teammates | [repo] commits by mallinitin14; [deck] slides 18–19 (Nitin) |
 | Left out on Kamran's instruction: the shot heatmap and the 4-point threat ratings (added to the repo late, not in the presentation) | Kamran, 2026-12-06 |
+
+## Dec 16 resume (`Kamran_Singri_Resume.docx`, 2026-12-16) and Kamran's requests (2026-12-16)
+| Fact | Note |
+|---|---|
+| LinkedIn: https://www.linkedin.com/in/kamran-singri/ | Replaces kamran-singri-745344428 |
+| Simmer: Personal Project; public code at https://github.com/kamransingri/Simmer (created 2026-12-15); 4,000+ recipes | Site label "Personal project"; Kamran kept the site's "wrote the matching" wording although the README says Claude Code wrote the code |
+| NBA: team of 4, Aug–Dec 2026; scikit-learn K-means; top 5 at the Illinois Data Science Club (largest on campus) Data Dive, presenting to its executive board and industry professionals | |
+| CS Kids: up to 30 students in combined large-group activities (was 60); final-session activity where students programmed their parents to complete a task | Newest resume wins |
+| BPA: Sep 2023 – Feb 2025; regionals across two school years (Fundamental Accounting and a website design project, then Payroll Accounting and Banking & Finance) | Was Sep 2023 – Feb 2024, three times |
+| Skills add scikit-learn | |
+| Removed at Kamran's request: the resume PDF, a side project Kamran is no longer building, Track & Field | Math Tutoring kept on the site although the resume dropped it |

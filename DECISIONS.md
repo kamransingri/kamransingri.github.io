@@ -5,7 +5,7 @@
 - **Project facts I couldn't verify against code** come from the old site's data and are flagged in NOTES.
 - **Featured projects:** Space Tower Defense, NBA four-point line, Connect 4 variant and Alien Shooter. The scoring is in `content/projects-ranking.md`.
   - The NBA project scores low on completeness but is featured anyway. It's the only data-science work, it's current (Oct 2026), and its committed data supports a real chart.
-- **Other projects:** Civ Tycoon, Bus Reliability Tracker (in progress) and Sports Team Sim.
+- **Other projects:** Civ Tycoon and Sports Team Sim.
 - **Excluded:** API_Autopilot (no authorship evidence); Battle/Nerdle/Word Search (removed earlier by Kamran); empty repos.
 - **High-school items kept:** CS Kids mentor, math tutor and Kids Against Hunger, which show leadership, teaching and long-term commitment. Track becomes one line. BPA is cut.
 - **Phone number stays off the HTML,** following the old site's recorded decision.
@@ -13,7 +13,7 @@
 ## Research: conventions from strong personal sites
 The reference sites (brittanychiang.com, leerob.com, joshwcomeau.com, paco.me, rauno.me) are **blocked by this session's network policy**, so these notes come from what I already know about those sites, not a fresh visit.
 
-- **Name, one line, then links.** No splash and no "Hi, I'm…". Resume, GitHub, LinkedIn and email sit above the fold (Chiang, Robinson).
+- **Name, one line, then links.** No splash and no "Hi, I'm…". Email, LinkedIn and GitHub sit above the fold (Chiang, Robinson).
 - **Experience as a dated list.** Date range in a small muted column, then role · org, then one sentence. Detail is optional, behind a click or hover (Chiang).
 - **Projects as rows, not a grid of identical cards.** Each has a title, a one-line summary, small tech tags, and a real image or demo where one exists (Chiang).
 - **Single column, short line length, lots of whitespace.** Typography does the hierarchy, with almost no boxes or shadows (Robinson, Paco, Rauno).
@@ -54,9 +54,7 @@ The reference sites (brittanychiang.com, leerob.com, joshwcomeau.com, paco.me, r
 - **Removed:** the unused Battle Game sprites (`assets/img/battle/`). Kamran had already pulled that project from the site.
 
 ## Polish: a fifth write-up page? No.
-- **Bus Reliability Tracker** only has config loading and logging (124 lines). A full page would mostly describe plans, so it stays as a compact "in progress" entry.
 - **Civ Tycoon and Sports Team Sim** would be written entirely from the old site's second-hand summary, because their code isn't reachable from this session. That isn't enough to ground "how I built it" and "key techniques" sections.
-- **Revisit** once the bus collector exists. That project is the strongest future data-science write-up, with real delay data and a chart. Or revisit if Civ Tycoon's code goes on GitHub.
 
 ## Polish: print, OG, 404
 - **Print stylesheet:** prints like a resume. Navigation, filters, visuals and buttons are hidden; external URLs are printed; "More detail" entries open for printing; entries don't split across pages.
@@ -64,8 +62,7 @@ The reference sites (brittanychiang.com, leerob.com, joshwcomeau.com, paco.me, r
 - **404 page:** uses root-absolute paths, because GitHub Pages serves `404.html` at whatever path was requested.
 
 ## Follow-up: Kamran's note on incomplete GitHub projects
-- **Bus Reliability Tracker removed** from Other projects. It's a phase-1 skeleton with nothing to show yet; the About text still mentions it as just started.
-- **NBA Four-Point Line kept.** It has real data and a real chart, and its "in progress" label and narrow role description are honest.
+- **NBA Four-Point Line kept.** It has real data and a real chart, and its role description was honest at the time; it finished in Dec 2026 (see below).
 
 ## Illini Scheduler's old address (2026-11-30)
 - **Why it's here.** Illini Scheduler lived at `/illini-scheduler/` on this origin until it moved to `illini-scheduler.github.io` (2026-11-29), and GitHub doesn't redirect Pages. This site's `404.html` answers every old path, so a script at its top sends `/illini-scheduler/...` links to the same page at the new address. Every other path still gets this 404 page.
@@ -97,7 +94,13 @@ The reference sites (brittanychiang.com, leerob.com, joshwcomeau.com, paco.me, r
 - **Order:** NBA leads the featured projects, then Alien Shooter, Space Tower Defense and Simmer. Connect 4 moved to Other projects but keeps its write-up; write-ups now come from a `page` block, not `featured`.
 - **Simmer** is featured as a text-only card until it has a screenshot and a write-up (Kamran's call).
 - **Chart headline** states the well-sampled trend (24 to 30 ft: 39.7% to 31.0%), not peak-to-trough. The two labeled points match it (`charts.nba.labelFt`).
-- **Write-ups** end with the internship ask plus Resume and Email. Their links sit under the tags, and their nav and footer match the homepage.
+- **Write-ups** end with the internship ask plus Email and LinkedIn. Their links sit under the tags, and their nav and footer match the homepage.
 - **Diagram card** picks 1–3 columns by its own width (container query). This fixes overflow at 880–1,100px.
 - **Connect 4 caption** describes pieces as solid grey vs outlined, which is true in both themes.
 - **One layout for dated entries** (Experience matches Activities and Education). Skills are split into Data and Tools. The chart shows a keyboard hint once focused.
+
+## December 2026 cleanup (Kamran's requests)
+- **Simmer is second**, right after the NBA project. It now links its public repo (kamransingri/Simmer) and is labelled a personal project, matching the resume.
+- **No resume PDF.** It changes too often to keep current here, so the file and every Resume button are gone; Email is the main button.
+- **NBA project is finished:** "Top 5 · Data Dive" replaces "In progress" everywhere.
+- **Checked against the Dec 16 resume:** new LinkedIn URL, CS Kids (up to 30 students; the final-session activity), BPA dates and events, scikit-learn. Track & Field is off the site; Math Tutoring stays.

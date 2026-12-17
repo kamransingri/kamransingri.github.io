@@ -3,17 +3,16 @@
 Each project is scored 1–5 on five criteria: **D**epth, **R**elevance to DS/SWE roles, **C**ompleteness, **O**riginality and **V**isual-ability.
 
 **Sources**
-- Alien Shooter, NBA four-point line, Bus Reliability Tracker and API_Autopilot were surveyed from their code in this session. I surveyed the NBA project myself because it was two short scripts and three CSVs; the other three each got a subagent.
+- Alien Shooter, NBA four-point line and API_Autopilot were surveyed from their code in this session. I surveyed the NBA project myself because it was two short scripts and three CSVs; the other two each got a subagent.
 - Tower Defense, Connect 4, Civ Tycoon and Sports Sim live in `Final Version Projects CSA&CSP` on Kamran's PC, which this session can't reach. Their facts come from the earlier site's project data, which was written from that code. Treat them as second-hand.
 
 | Project | D | R | C | O | V | Total | Decision |
 |---|---|---|---|---|---|---|---|
 | Space Tower Defense (Java/JavaFX) | 4 | 3 | 4 | 3 | 4 | **18** | Featured |
-| NBA four-point line (DSC team, Python/pandas) | 2 | 5 | 1 | 4 | 5 | **17** | Featured (in progress; only data project; chart from real data) |
+| NBA four-point line (DSC team, Python/pandas) | 2 | 5 | 1 | 4 | 5 | **17** | Featured (only data project; finished Dec 2026, top 5 at the Data Dive) |
 | Connect 4: Custom Variant (Java/JavaFX) | 4 | 3 | 4 | 4 | 2 | **17** | Featured |
 | Alien Shooter (JS/Canvas) | 3 | 2 | 3 | 3 | 5 | **16** | Featured (playable in browser) |
 | Civ Tycoon (Java/JavaFX) | 3 | 3 | 3 | 4 | 1 | 14 | Other |
-| Bus Reliability Tracker (Python) | 2 | 5 | 1 | 4 | 1 | 13 | Other (labelled "in progress") |
 | Sports Team Sim (Python) | 2 | 3 | 3 | 3 | 1 | 12 | Other |
 | API_Autopilot (JS CLI) | n/a | | | | | | **Excluded**: no commits by Kamran |
 | Battle Game, Nerdle Clone, Word Search | n/a | | | | | | **Excluded**: Kamran had removed them from the old site |
@@ -40,13 +39,6 @@ Each project is scored 1–5 on five criteria: **D**epth, **R**elevance to DS/SW
 - **Status:** early. No analysis or graphs committed yet.
 - A friend's companion repo (`mallinitin14/nba-four-point-line-datadive`) has only a README.
 - **Real-data chart** (aggregated here): 3P% for those shooters falls from 42.1% at 22 ft to 31.0% at 30 ft. Past 30 ft, attempts are few (under 2% of the total).
-
-### Bus Reliability Tracker: `transit-bus-delay` (solo)
-- **Goal:** track bus reliability on Champaign-Urbana MTD's GTFS-Realtime feeds.
-- **Status:** phase 1 of 5. Only config loading/validation (a frozen dataclass that reports every problem at once and rejects placeholder values) and UTC rotating-file logging exist, 124 lines in total.
-- **Tests and tooling:** 7 pytest tests, ruff and pre-commit, GitHub Actions CI.
-- **Not built yet:** collection, storage, analysis and the dashboard.
-- **Other findings:** no secrets (`.env.example` holds only placeholders), LICENSE still says "YOUR NAME HERE", and 5 of the 6 dependencies are declared but unused.
 
 ### API_Autopilot: `ishaanman7898/API_Autopilot`
 - **What it is:** a Node CLI and GitHub Action that applies signed migration rules to JS/TS code.
